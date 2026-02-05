@@ -1,100 +1,153 @@
 % Aula 01 - Introdução
 % Álgebra Linear - IE/UFRJ
-\input{../preamble.tex}
+\input{preamble.tex}
 
 \title{AULA 01 -- Introdução}
 
 \begin{document}
 
 \begin{frame}
-\titlepage
+  \titlepage
 \end{frame}
 
 \begin{frame}{Aplicações da Álgebra Linear no Modelo de Leontief e Equilíbrio Geral}
 \begin{itemize}
-    \item Modelo de Insumo-Produto de Leontief
-    \item Representação da interdependência entre setores econômicos através de matrizes.
-    \item Determinação da produção necessária para atender a uma demanda final dada: (I -A)x = d
-    \item Solução do sistema utilizando álgebra matricial.
-    \item Modelo de Equilíbrio Geral de Walras
-    \item Uso de sistemas de equações lineares para encontrar preços e quantidades de equilíbrio.
+  \item \textbf{Modelo de insumo-produto de Leontief}
+  \begin{itemize}
+    \item Representação da interdependência entre setores econômicos por meio de matrizes.
+    \item Determinação da produção necessária para atender a uma demanda final dada:
+    \[
+      (I - A)x = d.
+    \]
+    \item Solução do sistema via álgebra matricial (inversão, métodos numéricos, etc.).
+  \end{itemize}
+
+  \item \textbf{Modelo de equilíbrio geral de Walras}
+  \begin{itemize}
+    \item Uso de sistemas de equações (aproximadamente) lineares para encontrar preços e quantidades de equilíbrio.
     \item Representação da interação entre oferta e demanda em vários mercados.
-    \item Aplicação de métodos computacionais para resolver o equilíbrio geral.
+    \item Aplicação de métodos computacionais para resolver sistemas de grande dimensão.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Aplicações da Álgebra Linear em Econometria e Regressão Linear Múltipla}
 \begin{itemize}
-    \item Estimação de Relações Econômicas
-    \item Modelagem de variáveis econômicas através de equações lineares.
-    \item Identificação de relações causais entre variáveis dependentes e independentes.
-    \item Método dos Mínimos Quadrados Ordinários (OLS)
-    \item Representação matricial da regressão: Y = X\beta + \epsilon.
-    \item Cálculo do estimador de mínimos quadrados: ˆ\beta = (XT X)-1XT Y .
-    \item Aplicações na Economia
-    \item Previsão de inflação, crescimento do PIB e comportamento de mercados financeiros.
-    \item Análise de impactos de políticas econômicas através de modelos econométricos.
+  \item \textbf{Estimação de relações econômicas}
+  \begin{itemize}
+    \item Modelagem de variáveis econômicas por equações lineares.
+    \item Identificação de associações (e, sob hipóteses, relações causais) entre variáveis dependentes e independentes.
+  \end{itemize}
+
+  \item \textbf{Método dos Mínimos Quadrados Ordinários (OLS)}
+  \begin{itemize}
+    \item Representação matricial da regressão:
+    \[
+      Y = X\beta + \varepsilon.
+    \]
+    \item Estimador de mínimos quadrados:
+    \[
+      \hat{\beta} = (X^\top X)^{-1}X^\top Y.
+    \]
+  \end{itemize}
+
+  \item \textbf{Aplicações na economia}
+  \begin{itemize}
+    \item Previsão de inflação, crescimento do PIB e indicadores financeiros.
+    \item Avaliação de impactos de políticas públicas via modelos econométricos.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Aplicações da Álgebra Linear em Finanças}
 \begin{itemize}
-    \item Análise de Risco e Retorno
-    \item Uso de matrizes para calcular a volatilidade de ativos financeiros.
+  \item \textbf{Análise de risco e retorno}
+  \begin{itemize}
+    \item Uso de matrizes para calcular variância/volatilidade e correlações.
     \item Cálculo da matriz de covariância para otimização de portfólios.
-    \item Precificação de Ativos
-    \item Modelagem de preços de ativos usando sistemas lineares.
-    \item Aplicação do modelo de precificação de ativos financeiros (CAPM) com matrizes.
-    \item Alocação de Portfólio e Diversificação
-    \item Utilização da Álgebra Linear para construir portfólios eficientes.
-    \item Resolução do problema de otimização de Markowitz para maximizar retornos e minimizar riscos.
+  \end{itemize}
+
+  \item \textbf{Precificação de ativos}
+  \begin{itemize}
+    \item Modelagem de preços e fatores com sistemas lineares.
+    \item Uso de formulações matriciais em modelos como o CAPM e extensões fatoriais.
+  \end{itemize}
+
+  \item \textbf{Alocação de portfólio e diversificação}
+  \begin{itemize}
+    \item Construção de portfólios eficientes com métodos matriciais.
+    \item Resolução do problema de Markowitz (otimização quadrática) para balancear retorno e risco.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Aplicações da Álgebra Linear em Teoria dos Jogos e Machine Learning}
 \begin{itemize}
-    \item Teoria dos Jogos e Estratégias Ótimas
+  \item \textbf{Teoria dos jogos e estratégias ótimas}
+  \begin{itemize}
     \item Representação de jogos em forma matricial.
-    \item Determinação de estratégias ótimas.
-    \item Análise de Dados e Machine Learning
-    \item Métodos de decomposição de matrizes para reduzir dimensões em grandes bases de dados econômicos: 1) Decomposição em Valores Singulares (SVD) consiste em decompor uma matriz em três componentes; 2) Análise de Componentes Principais: usa SVD para encontrar as direções (componentes principais) que capturam a maior variabilidade dos dados.
-    \item Aplicação na previsão de indicadores econômicos.
+    \item Determinação de estratégias ótimas (por exemplo, em jogos de soma zero).
+  \end{itemize}
+
+  \item \textbf{Análise de dados e machine learning}
+  \begin{itemize}
+    \item Decomposições matriciais para reduzir dimensão e extrair estrutura de grandes bases:
+    \begin{itemize}
+      \item \textbf{SVD (Decomposição em Valores Singulares):} decompõe uma matriz em três componentes.
+      \item \textbf{PCA (Componentes Principais):} pode ser obtida via SVD para encontrar direções que capturam a maior variabilidade dos dados.
+    \end{itemize}
+    \item Aplicações na previsão de indicadores econômicos e na construção de índices.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Pré-requisitos para Álgebra Linear}
-Para estudar Álgebra Linear, é fundamental ter uma base sólida em
-algumas áreas da matemática. Aqui estão os principais
-pré-requisitos:
+Para estudar Álgebra Linear, é importante ter uma base em:
 \begin{itemize}
-    \item Aritmética e Álgebra Básica
-    \item Operações com números reais e complexos.
+  \item \textbf{Aritmética e álgebra básica}
+  \begin{itemize}
+    \item Operações com números reais (e, idealmente, complexos).
     \item Propriedades das operações (distributiva, associativa, comutativa).
-    \item Manipulação de expressões algébricas e fatoração.
-    \item Resolução de equações e sistemas de equações.
-    \item Funções e Gráficos
+    \item Manipulação de expressões algébricas, produtos notáveis e fatoração.
+    \item Resolução de equações e sistemas simples.
+  \end{itemize}
+
+  \item \textbf{Funções e gráficos}
+  \begin{itemize}
     \item Funções polinomiais, exponenciais e logarítmicas.
-    \item Representação gráfica de funções e interpretação geométrica.
-    \item Noções de transformações lineares.
+    \item Leitura de gráficos e interpretação geométrica.
+    \item Noções iniciais de transformações lineares.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Pré-requisitos para Álgebra Linear (continuação)}
 \begin{itemize}
-    \item Matrizes e Determinantes (Prévia)
-    \item Operações básicas com matrizes (soma, multiplicação).
-    \item Determinantes de matrizes 2 \times 2 e 3 \times 3.
+  \item \textbf{Matrizes e determinantes (prévia)}
+  \begin{itemize}
+    \item Operações básicas com matrizes (soma e multiplicação).
+    \item Determinantes de matrizes $2\times 2$ e $3\times 3$.
     \item Conceito de matriz inversa.
-    \item Sistemas de Equações Lineares
-    \item Resolução de sistemas lineares por substituição e eliminação de Gauss.
-    \item Interpretação geométrica (reta, plano, espaço vetorial).
-    \item Geometria Analítica
+  \end{itemize}
+
+  \item \textbf{Sistemas de equações lineares}
+  \begin{itemize}
+    \item Substituição e eliminação de Gauss.
+    \item Interpretação geométrica (reta, plano, espaço).
+  \end{itemize}
+
+  \item \textbf{Geometria analítica}
+  \begin{itemize}
     \item Vetores no plano e no espaço.
-    \item Produto escalar e produto vetorial.
+    \item Produto escalar (e, quando aplicável, produto vetorial).
     \item Equações de retas e planos.
-    \item Noções de Cálculo Diferencial e Integral (Opcional, mas útil)
-    \item Derivadas e gradientes (para entender melhor espaços vetoriais e otimização).
-    \item Integrais (caso vá estudar aplicações mais avançadas).
+  \end{itemize}
+
+  \item \textbf{Cálculo diferencial e integral (opcional, mas útil)}
+  \begin{itemize}
+    \item Derivadas e gradientes (otimização e interpretação geométrica).
+    \item Integrais (em aplicações mais avançadas).
+  \end{itemize}
 \end{itemize}
 \end{frame}
 

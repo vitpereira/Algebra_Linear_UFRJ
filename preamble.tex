@@ -1,14 +1,14 @@
-\documentclass[aspectratio=169, 12pt]{beamer}
-
-% Theme
 \usetheme{default}
 \usecolortheme{default}
 
-% Packages
-\usepackage[utf8]{inputenc}
+% Encoding + language (pdfLaTeX)
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
-\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+
+% Math + graphics
+\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{mathtools}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -18,7 +18,7 @@
 \DeclareMathOperator{\adj}{adj}
 \DeclareMathOperator{\posto}{posto}
 \DeclareMathOperator{\nul}{nul}
-\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Img}{Im}
 \DeclareMathOperator{\Nuc}{Nuc}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\sgn}{sgn}
@@ -26,9 +26,9 @@
 \DeclareMathOperator{\proj}{proj}
 
 % Custom colors
-\definecolor{defcolor}{RGB}{0, 128, 128}
-\definecolor{thmcolor}{RGB}{200, 120, 0}
-\definecolor{excolor}{RGB}{0, 100, 0}
+\definecolor{defcolor}{RGB}{0,128,128}
+\definecolor{thmcolor}{RGB}{200,120,0}
+\definecolor{excolor}{RGB}{0,100,0}
 
 % Block environments
 \setbeamercolor{block title}{bg=structure.fg!20, fg=structure.fg}
@@ -38,6 +38,3 @@
 \subtitle{Álgebra Linear}
 \author{IE/UFRJ}
 \date{}
-
-% Remove navigation symbols
-% \setbeamertemplate{navigation symbols}{}
