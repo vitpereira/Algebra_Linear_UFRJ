@@ -1,0 +1,266 @@
+% Aula 17 - Formas Quadráticas -- Parte 1
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 17 -- Formas Quadráticas -- Parte 1}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Aplicações de Formas Quadráticas em Economia}
+As formas quadráticas surgem naturalmente em diversos contextos
+econômicos, especialmente na análise de otimização e modelagem
+de preferências. Alguns usos relevantes:
+\begin{itemize}
+    \item Funções utilidade quadráticas:
+    \item Modelam preferências com substituibilidade entre bens.
+    \item Permitem estudar curvatura e substituição marginal.
+    \item Funções de custo e lucro quadráticas:
+    \item Capturam retornos marginais decrescentes.
+    \item Úteis em estimações empíricas e modelos quadráticos aproximados.
+    \item Modelos de otimização quadrática:
+    \item Max/min de formas quadráticas sujeito a restrições lineares (programação quadrática).
+    \item Exemplo: alocação de portfólio de Markowitz.
+    \item Análise de estabilidade de equilíbrios:
+    \item Uso do Hessiano (forma quadrática associada à segunda derivada).
+    \item Determina natureza do ponto crítico: máximo, mínimo ou sela.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Forma Bilinear e sua Representação Matricial}
+Seja V um espaço vetorial real com produto interno, e seja
+b : V \times V \toR uma função real.
+\begin{itemize}
+    \item Dizemos que b é uma forma bilinear se for linear em cada variável (mantendo a outra fixa).
+    \item A forma bilinear é simétrica se b(u, v) = b(v, u), para todos u, v \inV . Fixando uma base ortonormal \beta = {v1, v2, . . . , vn} em V , definimos:
+    \item bij = b(vi, vj)
+    \item B = [bij]n\timesn: matriz de representação de b na base \beta
+    \item x = [u]\beta, y = [v]\beta: coordenadas de u e v na base \beta
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cálculo da Forma Bilinear em Coordenadas}
+Dado que:
+u =
+n
+X
+i=1
+xivi,
+v =
+n
+X
+j=1
+yjvj
+Temos:
+b(u, v) = b
+
+
+n
+X
+i=1
+xivi,
+n
+X
+j=1
+yjvj
+
+=
+n
+X
+i=1
+n
+X
+j=1
+xiyj b(vi, vj)
+Portanto:
+b(u, v) = x⊤By
+Ou seja, a forma bilinear b pode ser expressa matricialmente como:
+b(u, v) = [u]⊤
+\beta [b]\beta\beta[v]\beta
+A matriz B = [b]\beta\beta é chamada de matriz de representação da
+forma bilinear b na base \beta.
+\end{frame}
+
+\begin{frame}{Simetria de Formas Bilineares e da Matriz Associada}
+Uma forma bilinear b é simétrica se, e somente se:
+b(u, v) = b(v, u),
+\forallu, v \inV
+Nas coordenadas:
+b(u, v) = x⊤By,
+b(v, u) = y⊤Bx = (y⊤Bx)⊤= x⊤B⊤y
+Portanto:
+x⊤By = x⊤B⊤y,
+\forallx, y \inRn
+\Leftrightarrow
+B = B⊤
+\begin{block}{Conclusão}
+A forma bilinear b é simétrica se, e somente se a matriz B é
+simétrica.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo – Produto Interno Euclidiano}
+No espaço Rn, o produto interno usual é uma forma bilinear
+simétrica:
+b(x, y) = ⟨x, y⟩= x1y1 + x2y2 + · · · + xnyn = x⊤y
+\begin{itemize}
+    \item É linear em cada variável.
+    \item Satisfaz ⟨x, y⟩= ⟨y, x⟩\Rightarrowsimétrica.
+    \item Matriz associada: B = In (a identidade), que é simétrica.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Curvas de Nível de uma Forma Bilinear Simétrica}
+Considere:
+b(x, x) = x⊤Bx,
+B =
+2
+0
+0
+1
+
+\Rightarrowb(x, x) = 2x2
+1 + x2
+2
+x1
+x2
+c = 1
+c = 2
+c = 3
+As curvas representam os níveis constantes de b(x, x) = 2x2
+1 + x2
+2.
+São elipses centradas na origem, indicando a geometria da forma
+bilinear simétrica.
+\end{frame}
+
+\begin{frame}{Definição de Forma Quadrática}
+\begin{block}{Definição Seja b : V \times V \toR uma forma bilinear simétrica em}
+um espaço vetorial real V .
+A forma quadrática associada a b é a função:
+Q : V \toR,
+Q(u) = b(u, u)
+Fixada uma base ortonormal \beta = {v1, . . . , vn}, com x = [u]\beta e
+B = [b]\beta\beta, tem-se:
+Q(u) = x⊤Bx
+Como B é simétrica, ou seja, bij = bji, pode-se escrever:
+Q(u) =
+n
+X
+i=1
+biix2
+i + 2
+X
+1\leqi<j\leqn
+bijxixj
+Ou seja, a forma quadrática combina termos quadráticos e
+produtos cruzados, refletindo a estrutura da matriz simétrica B.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo — Forma Quadrática}
+Considere a forma quadrática:
+Q(x) = x2
+1 -18x1x2 + 5x2
+2,
+com x =
+x1
+x2
+
+\inR2
+Essa forma quadrática pode ser escrita na forma matricial:
+Q(x) = x⊤Bx
+com a matriz de representação B, na base canônica, dada por:
+B =
+ 1
+-9
+-9
+5
+
+\begin{alertblock}{Observações:}
+\begin{itemize}
+    \item A matriz B é simétrica, o que confirma que Q é uma forma quadrática associada a uma forma bilinear simétrica.
+    \item A estrutura de B permite analisar propriedades como concavidade e positividade.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Teorema — Eixos Principais}
+\begin{block}{Teorema (Eixos Principais).}
+Seja Q : V \toR uma forma quadrática com matriz de
+representação B = [Q]\beta, onde \beta é uma base ortonormal do espaço
+vetorial V , munido de produto interno.
+Então, existe uma base ortonormal \gamma, formada por autovetores de
+B, tal que:
+\forallu \inV,
+Q(u) = \lambda1y2
+1 + · · · + \lambdany2
+n
+onde:
+\begin{itemize}
+    \item y = [u]\gamma é o vetor de coordenadas de u na base \gamma,
+    \item \lambda1, . . . , \lambdan são os autovalores de B. Consequência: A forma quadrática pode ser diagonalizada por mudança ortogonal de base.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: Diagonalização de Forma Quadrática}
+Considere a forma quadrática:
+Q(x) = 4x2
+1 + 8x1x2 + 4x2
+2
+A matriz associada é:
+B =
+4
+4
+4
+4
+
+Passo 1: Calcular autovalores:
+det(B-\lambdaI) =
+4 -\lambda
+4
+4
+4 -\lambda
+= (4-\lambda)2-16 = \lambda2-8\lambda = \lambda(\lambda-8)
+Autovalores: \lambda1 = 0, \lambda2 = 8
+Passo 2: Encontrar autovetores:
+\lambda = 0 \Rightarrow(B -0I)x = 0 \Rightarrowx1 = -x2 \Rightarrowv1 =
+ 1
+-1
+
+\lambda = 8 \Rightarrow(B -8I)x = 0 \Rightarrowx1 = x2 \Rightarrowv2 =
+1
+1
+
+\end{frame}
+
+\begin{frame}{Exemplo: Diagonalização de Forma Quadrática - continuação}
+Passo 3: Ortonormalizando:
+u1 =
+1
+\sqrt
+2
+ 1
+-1
+
+,
+u2 =
+1
+\sqrt
+2
+1
+1
+
+Resultado: Na base ortonormal \gamma = {u1, u2}:
+Q(y) = 0 · y2
+1 + 8 · y2
+2
+\begin{block}{Conclusão: A forma quadrática foi diagonalizada!}
+\end{block}
+\end{frame}
+
+\end{document}

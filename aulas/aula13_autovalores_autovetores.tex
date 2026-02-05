@@ -1,0 +1,408 @@
+% Aula 13 - Transformações Lineares: Autovalores e Autovetores
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 13 -- Transformações Lineares: Autovalores e Autovetores}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+%--- Slide 2 ---
+\begin{frame}{Definição: Autovalores e Autovetores}
+Seja $T : V \to V$ uma \textbf{transformação linear} de um espaço vetorial $V$ em si mesmo --- chamada \textbf{operador linear}.
+
+\medskip
+Dizemos que um vetor $\mathbf{v} \in V$, $\mathbf{v} \neq \mathbf{0}$, é um \textbf{autovetor} de $T$ se existe um escalar $\lambda \in \mathbb{R}$ (ou $\mathbb{K}$) tal que:
+\[
+T(\mathbf{v}) = \lambda \mathbf{v}
+\]
+
+Neste caso:
+\begin{itemize}
+    \item $\lambda$ é chamado de \textbf{autovalor} associado ao autovetor $\mathbf{v}$;
+    \item O vetor $\mathbf{v}$ não tem sua direção alterada por $T$ --- apenas é \textbf{esticado, encolhido ou invertido}.
+\end{itemize}
+
+\medskip
+O conjunto de todos os autovetores associados a um autovalor $\lambda$, juntamente com o vetor nulo, forma o \textbf{autoespaço}:
+\[
+V_\lambda = \{\mathbf{v} \in V \;;\; T(\mathbf{v}) = \lambda \mathbf{v}\}
+\]
+\end{frame}
+
+%--- Slide 3 ---
+\begin{frame}{Exemplo 1: Operador Nulo}
+Considere o operador linear $T : V \to V$ definido por:
+\[
+T(\mathbf{v}) = \mathbf{0}, \quad \forall \mathbf{v} \in V
+\]
+onde $V$ é um espaço vetorial de dimensão positiva (não trivial).
+
+\medskip
+Queremos encontrar $\lambda \in \mathbb{K}$ e $\mathbf{v} \neq \mathbf{0}$ tal que:
+\[
+T(\mathbf{v}) = \lambda \mathbf{v} \Rightarrow \mathbf{0} = \lambda \mathbf{v} \Rightarrow \lambda = 0
+\]
+
+\begin{block}{Conclusão:}
+\begin{itemize}
+    \item $\lambda = 0$ é o \textbf{único autovalor} do operador nulo;
+    \item O \textbf{autoespaço} associado é o próprio espaço vetorial:
+    \[
+    V_0 = \{\mathbf{v} \in V \;;\; T(\mathbf{v}) = \mathbf{0}\} = V
+    \]
+\end{itemize}
+\end{block}
+\end{frame}
+
+%--- Slide 4 ---
+\begin{frame}{Exemplo 2: Operador Identidade}
+Considere o operador linear $T : V \to V$ definido por:
+\[
+T(\mathbf{v}) = \mathbf{v}, \quad \forall \mathbf{v} \in V
+\]
+onde $V$ é um espaço vetorial não trivial.
+
+\medskip
+Queremos encontrar $\lambda \in \mathbb{K}$ e $\mathbf{v} \neq \mathbf{0}$ tal que:
+\[
+T(\mathbf{v}) = \lambda \mathbf{v} \Rightarrow \mathbf{v} = \lambda \mathbf{v} \Rightarrow \lambda = 1
+\]
+
+\begin{block}{Conclusão:}
+\begin{itemize}
+    \item $\lambda = 1$ é o \textbf{único autovalor} do operador identidade;
+    \item O \textbf{autoespaço} associado é novamente o espaço todo:
+    \[
+    V_1 = \{\mathbf{v} \in V \;;\; T(\mathbf{v}) = \mathbf{v}\} = V
+    \]
+\end{itemize}
+\end{block}
+\end{frame}
+
+%--- Slide 5 ---
+\begin{frame}{Exemplo 3: Operador em $\mathbb{R}^2$}
+Considere o operador linear $T : \mathbb{R}^2 \to \mathbb{R}^2$ definido por:
+\[
+T(x, y) = (x, 0)
+\]
+
+Queremos encontrar os autovalores e autoespaços:
+\[
+T(x, y) = \lambda(x, y) \Rightarrow (x, 0) = (\lambda x, \lambda y)
+\]
+
+Igualando componentes:
+\[
+\begin{cases} x = \lambda x \\ 0 = \lambda y \end{cases}
+\Rightarrow
+\begin{cases} x = 0 \text{ ou } \lambda = 1 \\ y = 0 \text{ ou } \lambda = 0 \end{cases}
+\]
+
+\begin{block}{Conclusão:}
+\begin{itemize}
+    \item $\lambda = 0 \Rightarrow x = 0$, autoespaço: $V_0 = \{0\} \times \mathbb{R}$
+    \item $\lambda = 1 \Rightarrow y = 0$, autoespaço: $V_1 = \mathbb{R} \times \{0\}$
+\end{itemize}
+\end{block}
+\end{frame}
+
+%--- Slide 6 ---
+\begin{frame}{Forma Matricial}
+Seja $A \in \mathbb{K}^{n \times n}$ uma matriz quadrada que representa um operador linear $T : \mathbb{K}^n \to \mathbb{K}^n$.
+
+\medskip
+Dizemos que um vetor $\mathbf{v} \in \mathbb{K}^n$, $\mathbf{v} \neq \mathbf{0}$, é um \textbf{autovetor} de $A$ se existe um escalar $\lambda \in \mathbb{K}$ tal que:
+\[
+A\mathbf{v} = \lambda \mathbf{v}
+\]
+
+Reorganizando:
+\[
+A\mathbf{v} - \lambda I \mathbf{v} = \mathbf{0} \quad \Rightarrow \quad (A - \lambda I)\mathbf{v} = \mathbf{0}
+\]
+
+Essa equação tem solução não trivial ($\mathbf{v} \neq \mathbf{0}$) se, e somente se:
+\[
+\det(A - \lambda I) = 0
+\]
+
+Essa equação é chamada de \textbf{equação característica} de $A$, e suas raízes $\lambda$ são os \textbf{autovalores}.
+\end{frame}
+
+%--- Slide 7 ---
+\begin{frame}{Por que aparece a matriz identidade?}
+Partimos da definição de autovalores/autovetores:
+\[
+A\mathbf{v} = \lambda \mathbf{v}
+\]
+
+Reorganizando:
+\[
+A\mathbf{v} - \lambda \mathbf{v} = \mathbf{0}
+\]
+
+Mas: $A\mathbf{v}$ é matriz $\times$ vetor, e $\lambda \mathbf{v}$ é escalar $\times$ vetor.
+
+\medskip
+Para subtrair corretamente, reescrevemos o escalar como uma matriz:
+\[
+\lambda \mathbf{v} = (\lambda I)\mathbf{v} \quad \Rightarrow \quad A\mathbf{v} - \lambda I \mathbf{v} = (A - \lambda I)\mathbf{v}
+\]
+
+\begin{block}{Conclusão:}
+\begin{itemize}
+    \item A matriz identidade $I$ é usada para ``converter'' o escalar $\lambda$ em uma matriz;
+    \item Assim, a subtração $A - \lambda I$ é válida (entre matrizes);
+\end{itemize}
+\end{block}
+\end{frame}
+
+%--- Slide 8 ---
+\begin{frame}{Definição: Polinômio Característico}
+
+\begin{block}{Definição:}
+Dada uma matriz quadrada $A \in \mathbb{R}^{n \times n}$, o \textbf{polinômio característico} de $A$ é o polinômio na variável $\lambda \in \mathbb{R}$ definido por:
+\[
+p_A(\lambda) = \det(A - \lambda I)
+\]
+\end{block}
+
+\textbf{Onde:}
+\begin{itemize}
+    \item $I$ é a matriz identidade de mesma ordem que $A$;
+    \item $\lambda$ é uma variável escalar (número real);
+    \item Os \textbf{autovalores} de $A$ são as raízes de $p_A(\lambda)$.
+\end{itemize}
+\end{frame}
+
+%--- Slide 9 ---
+\begin{frame}{Exemplo: $A = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$}
+\textbf{Passo 1:} Calcular o polinômio característico:
+\[
+p_A(\lambda) = \det(A - \lambda I) = \det\left(\begin{bmatrix} 1 - \lambda & 2 \\ 0 & 3 - \lambda \end{bmatrix}\right)
+\]
+\[
+= (1 - \lambda)(3 - \lambda) - 0 \cdot 2 = (1 - \lambda)(3 - \lambda)
+\]
+
+\textbf{Passo 2:} Autovalores são as raízes de $p_A(\lambda)$:
+\[
+(1 - \lambda)(3 - \lambda) = 0 \Rightarrow \lambda_1 = 1, \quad \lambda_2 = 3
+\]
+
+\textbf{Passo 3:} Autoespaços:
+\begin{itemize}
+    \item $\lambda = 1$: resolver $(A - I)\mathbf{v} = \mathbf{0}$
+    \[
+    A - I = \begin{bmatrix} 0 & 2 \\ 0 & 2 \end{bmatrix} \Rightarrow \begin{cases} 2y = 0 \Rightarrow y = 0 \\ x \text{ livre} \end{cases} \Rightarrow V_1 = \text{Span}\left\{\begin{bmatrix} 1 \\ 0 \end{bmatrix}\right\}
+    \]
+    \item $\lambda = 3$: resolver $(A - 3I)\mathbf{v} = \mathbf{0}$
+    \[
+    A - 3I = \begin{bmatrix} -2 & 2 \\ 0 & 0 \end{bmatrix} \Rightarrow -2x + 2y = 0 \Rightarrow x = y \Rightarrow V_3 = \text{Span}\left\{\begin{bmatrix} 1 \\ 1 \end{bmatrix}\right\}
+    \]
+\end{itemize}
+\end{frame}
+
+%--- Slide 10 ---
+\begin{frame}{Definição: Matriz Diagonalizável}
+
+\begin{block}{Definição:}
+Uma matriz quadrada $A \in \mathbb{R}^{n \times n}$ é dita \textbf{diagonalizável} se existe uma matriz invertível $P \in \mathbb{R}^{n \times n}$ tal que:
+\[
+P^{-1}AP = D \quad \text{ou, equivalentemente,} \quad A = PDP^{-1}
+\]
+\end{block}
+
+\textbf{Onde:}
+\begin{itemize}
+    \item $D$ é uma matriz \textbf{diagonal}, cujos elementos diagonais são os autovalores de $A$;
+    \item As colunas de $P$ são os \textbf{autovetores linearmente independentes} de $A$.
+\end{itemize}
+\end{frame}
+
+%--- Slide 11 ---
+\begin{frame}{Observação: Interpretação Matricial da Diagonalização}
+Se $A$ é diagonalizável, então:
+\[
+AP = PD
+\]
+
+\textbf{Note que, se:}
+\[
+P = \begin{bmatrix} \uparrow & & \uparrow \\ \mathbf{v}_1 & \cdots & \mathbf{v}_n \\ \downarrow & & \downarrow \end{bmatrix} \quad \text{e} \quad
+D = \begin{bmatrix} \lambda_1 & 0 & \cdots & 0 \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_n \end{bmatrix}
+\]
+
+\textbf{Então:}
+\[
+AP = \begin{bmatrix} \uparrow & & \uparrow \\ A\mathbf{v}_1 & \cdots & A\mathbf{v}_n \\ \downarrow & & \downarrow \end{bmatrix}
+= \begin{bmatrix} \uparrow & & \uparrow \\ \lambda_1 \mathbf{v}_1 & \cdots & \lambda_n \mathbf{v}_n \\ \downarrow & & \downarrow \end{bmatrix} = PD
+\]
+
+\textbf{Portanto:} $A\mathbf{v}_i = \lambda_i \mathbf{v}_i$, para $i = 1, \ldots, n$.\\
+As colunas de $P$ são autovetores de $A$, com autovalores correspondentes na diagonal de $D$.
+\end{frame}
+
+%--- Slide 12 ---
+\begin{frame}{Usos da Diagonalização em Economia}
+\textbf{1. Cálculo de potências de matrizes}
+\begin{itemize}
+    \item Fundamental para prever o comportamento de sistemas dinâmicos:
+    \[
+    A^k = PD^k P^{-1}
+    \]
+    \item Determinar a tendência de longo prazo depende do estudo das potências sucessivas da matriz $A$.
+\end{itemize}
+
+\textbf{2. Estudo de estabilidade de sistemas dinâmicos}
+\begin{itemize}
+    \item O comportamento do sistema depende dos autovalores:
+    \begin{itemize}
+        \item $|\lambda_i| < 1$ estável
+        \item $|\lambda_i| > 1$ instável
+    \end{itemize}
+    \item Útil em econometria, modelos macroeconômicos dinâmicos.
+\end{itemize}
+
+\textbf{3. Cálculo da raiz quadrada de $A$}
+\begin{itemize}
+    \item Quando $A = PDP^{-1}$ e $D = \text{diag}(\lambda_1, \ldots, \lambda_n)$ com $\lambda_i \geq 0$, temos:
+    \[
+    \sqrt{A} = P\sqrt{D}P^{-1}, \quad \text{com } \sqrt{D} = \text{diag}(\sqrt{\lambda_1}, \ldots, \sqrt{\lambda_n})
+    \]
+    \item Aplicações em modelos financeiros e matrizes de covariância.
+\end{itemize}
+\end{frame}
+
+%--- Slide 13 ---
+\begin{frame}{Corolários sobre Autovalores, Autovetores e Diagonalização}
+
+\begin{block}{Corolário 1 (Autovetores são LIs)}
+Autovetores associados a autovalores distintos são linearmente independentes.\\
+Se $v_k \neq 0$ e $T(v_k) = \lambda_k v_k$ para $k = 1, \ldots, p$, com $\lambda_k$ distintos, então $\{v_1, \ldots, v_p\}$ é LI.
+\end{block}
+
+\begin{block}{Corolário 2 (Condição suficiente)}
+Se uma matriz $A \in \mathbb{R}^{n \times n}$ possui $n$ autovalores distintos, então $A$ é diagonalizável.
+\end{block}
+
+\begin{block}{Corolário 3 (Caracterização)}
+A matriz é diagonalizável se, e somente se, a soma das dimensões dos autoespaços associados a cada autovalor de $A$ é igual a $n$.
+\end{block}
+\end{frame}
+
+%--- Slide 14 ---
+\begin{frame}{Algoritmo para Diagonalizar uma Matriz}
+
+\medskip
+Seja $A \in \mathbb{R}^{n \times n}$. Para diagonalizar $A$:
+\begin{enumerate}
+    \item \textbf{Calcular os autovalores:} encontrar as raízes do polinômio característico $p_A(\lambda) = \det(A - \lambda I)$.
+    \item \textbf{Determinar os autoespaços:} para cada autovalor $\lambda$, resolver o sistema homogêneo $(A - \lambda I)v = 0$.
+    \item \textbf{Verificar diagonalização:}
+    \begin{itemize}
+        \item Se encontrar $n$ autovetores linearmente independentes, então $A$ é diagonalizável.
+        \item Caso contrário, $A$ não é diagonalizável.
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+%--- Slide 15 ---
+\begin{frame}{Exemplo: Diagonalização da matriz $A = \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$}
+\textbf{1. Polinômio característico:}
+\[
+p_A(\lambda) = \det(A - \lambda I) = \begin{vmatrix} 1 - \lambda & -1 \\ -1 & 1 - \lambda \end{vmatrix} = (1 - \lambda)^2 - 1 = \lambda^2 - 2\lambda
+\]
+
+\textbf{Autovalores:} $\lambda_1 = 0$, $\lambda_2 = 2$
+
+\textbf{2. Autoespaços:}
+\begin{itemize}
+    \item Para $\lambda = 0$: $(A - 0I)v = Av = 0$
+    \[
+    \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = 0 \Rightarrow x = y \Rightarrow \text{Base: } v_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+    \]
+    \item Para $\lambda = 2$: $(A - 2I)v = 0$
+    \[
+    \begin{bmatrix} -1 & -1 \\ -1 & -1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = 0 \Rightarrow x = -y \Rightarrow \text{Base: } v_2 = \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+    \]
+\end{itemize}
+
+\textbf{3. Diagonalização:}
+\[
+P = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}, \quad D = \begin{bmatrix} 0 & 0 \\ 0 & 2 \end{bmatrix}, \quad A = PDP^{-1}
+\]
+\end{frame}
+
+%--- Slide 16 ---
+\begin{frame}{Exemplo: Diagonalização de $A$}
+Considere a matriz:
+\[
+A = \begin{bmatrix} 3 & -1 & 0 \\ 1 & 1 & 0 \\ 1 & 0 & -1 \end{bmatrix}
+\]
+
+\textbf{1. Polinômio característico:}\\
+{\small O cálculo completo do polinômio está em CG Exemplo 7.2 página 197}
+\[
+p_A(\lambda) = \det(A - \lambda I) = -(\lambda - 2)^2(\lambda + 1)
+\]
+
+\textbf{Autovalores:}
+\[
+\lambda_1 = 2 \quad \text{e} \quad \lambda_2 = -1
+\]
+\end{frame}
+
+%--- Slide 17 ---
+\begin{frame}{Autoespaços e Verificação da Diagonalização}
+\textbf{2. Autoespaços:}
+\begin{itemize}
+    \item Para $\lambda = 2$, resolvemos $(A - 2I)v = 0$:
+    \[
+    \Rightarrow E_2 = \text{span}\left\{\begin{bmatrix} 3 \\ 3 \\ 1 \end{bmatrix}\right\}
+    \]
+    \item Para $\lambda = -1$, resolvemos $(A + I)v = 0$:
+    \[
+    \Rightarrow E_{-1} = \text{span}\left\{\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}\right\}
+    \]
+\end{itemize}
+
+\textbf{3. Conclusão:}
+\begin{itemize}
+    \item Apenas 2 autovetores linearmente independentes.
+    \item A dimensão de $\mathbb{R}^3$ é 3.
+    \item \textbf{Soma das dimensões dos autoespaços:} $1 + 1 = 2 < 3$
+    \item Portanto, \textbf{$A$ não é diagonalizável}.
+\end{itemize}
+\end{frame}
+
+%--- Slide 18 ---
+\begin{frame}{Potência de Matriz Diagonalizável}
+\textbf{Objetivo:} Determinar uma fórmula para $A^k$, quando $A$ é diagonalizável.
+
+\medskip
+Se $A$ é diagonalizável, então existe uma matriz $P$ invertível e uma matriz diagonal $D$ tal que:
+\[
+A = PDP^{-1}
+\]
+
+\textbf{Exemplos:}
+\begin{itemize}
+    \item $A^2 = (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PD^2P^{-1}$
+    \item $A^3 = (PDP^{-1})(PDP^{-1})(PDP^{-1}) = PD^3P^{-1}$
+\end{itemize}
+
+\textbf{Conclusão:} De forma geral, para todo $k \in \mathbb{N}$:
+\[
+A^k = PD^kP^{-1}
+\]
+
+\medskip
+{\small ver o exemplo 7.12 página 206 do CG}
+\end{frame}
+
+\end{document}

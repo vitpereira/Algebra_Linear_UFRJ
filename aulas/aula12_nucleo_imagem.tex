@@ -1,0 +1,250 @@
+% Aula 12 - Transformações Lineares: Núcleo e Imagem
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 12 -- Transformações Lineares: Núcleo e Imagem}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Definições: Núcleo e Imagem}
+\begin{block}{Definição: Núcleo}
+Seja T : V \toW uma transformação linear.
+O núcleo de T é o conjunto
+N(T) = {v \inV ; T(v) = 0W }.
+Obs: o núcleo também pode ser chamado de kernel, denotado por
+ker(T)
+\end{block}
+\begin{block}{Definição: Imagem}
+Seja T : V \toW uma transformação linear.
+A imagem de T é o conjunto
+Im(T) = {T(v) ; v \inV }.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: Transformação Linear T(x) = Ax}
+Núcleo de T
+O núcleo de T é o conjunto dos vetores x \inR2 tais que Ax = 0
+Imagem de T
+A imagem de T é o subespaço gerado pelas colunas de A:
+\end{frame}
+
+\begin{frame}{Exemplo T : R3 →R2 com Matriz A}
+Considere a matriz
+A =
+1
+2
+3
+0
+1
+1
+
+,
+e a transformação linear T : R3 \toR2 dada por T(x) = Ax.
+Imagem de T
+A imagem de T é o subespaço gerado pelas colunas de A:
+Im(T) =
+1
+0
+
+,
+2
+1
+
+.
+Como o terceiro vetor é uma combinação os dois primeiros dos
+dois primeiros vetores (linearmente independentes), temos:
+dim(Im(T)) = 2 \RightarrowIm(T) = R2.
+\end{frame}
+
+\begin{frame}{Exemplo T : R3 →R2 com Matriz A - continuação}
+Núcleo de T
+Para encontrar o núcleo, resolvemos Ax = 0. Seja
+x =
+
+
+x1
+x2
+x3
+
+\inR3, temos:
+(
+x1 + 2x2 + 3x3 = 0
+x2 + x3 = 0
+\Rightarrowx2 = -x3,
+x1 = -2x2 -3x3 = -2(-x3) -3x3 = -x3.
+Portanto,
+N(T) =
+
+
+x3
+
+
+-1
+-1
+1
+
+; x3 \inR
+
+
+=
+
+
+
+
+
+-1
+-1
+1
+
+
+
+
+.
+\end{frame}
+
+\begin{frame}{Definições: Injetiva e Sobrejetiva}
+Seja T : V \toW uma transformação linear entre espaços vetoriais.
+Transformação Linear Injetiva
+A transformação T é injetiva se
+T(v1) = T(v2) \Rightarrowv1 = v2,
+para todos v1, v2 \inV.
+Equivalente a:
+N(T) = {0V }.
+Transformação Linear Sobrejetiva
+A transformação T é sobrejetiva se
+Im(T) = W.
+Ou seja, para todo w \inW, existe v \inV tal que T(v) = w.
+\end{frame}
+
+\begin{frame}{Exemplo 1: T(x, y) = (x + y, x −y)}
+Considere T : R2 \toR2, tal que: T(x, y) = (x + y, x -y).
+Imagem
+A imagem de T é todo R2, pois a matriz associada A =
+1
+1
+1
+-1
+
+tem determinante diferente de zero \RightarrowIm(T) = R2.
+Núcleo
+Resolvemos T(x, y) = (0, 0):
+(
+x + y = 0
+x -y = 0
+\Rightarrowx = y = 0 \Rightarrowker(T) = {(0, 0)}.
+Conclusões
+\begin{itemize}
+    \item T é injetiva (ker(T) = {0})
+    \item T é sobrejetiva (Im(T) = R2)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 2: T(x, y) = x + y}
+Considere T : R2 \toR, tal que: T(x, y) = x + y.
+Imagem
+A imagem de T é R, pois para qualquer r \inR, basta tomar
+x = r, y = 0 \RightarrowT(x, y) = r.
+\RightarrowIm(T) = R.
+Núcleo
+Resolvemos x + y = 0 \Rightarrowy = -x, logo:
+ker(T) = {(x, -x) ; x \inR} .
+Conclusões
+\begin{itemize}
+    \item T não é injetiva (núcleo contém infinitos vetores)
+    \item T é sobrejetiva (Im(T) = R)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 3: T(x, y) = (x, y, x + y)}
+Considere T : R2 \toR3, definida por:
+T(x, y) = (x, y, x + y).
+Imagem
+A imagem de T é o subespaço
+Im(T) = {(a, b, a + b) ; a, b \inR} ,
+que é um plano em R3 (portanto, não é todo R3).
+Núcleo
+Resolvemos
+T(x, y) = (0, 0, 0) \Rightarrowx = 0, y = 0 \Rightarrowker(T) = {(0, 0)}.
+Conclusões
+\begin{itemize}
+    \item T é injetiva (ker(T) = {0})
+    \item T não é sobrejetiva (Im(T) ⊊R3)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema da Dimensão e Consequências}
+Seja V um espaço vetorial de dimensão finita e T : V \toW uma
+transformação linear. Então:
+\begin{block}{Teorema da Dimensão}
+dim(ker(T)) + dim(Im(T)) = dim(V )
+Consequências
+\begin{itemize}
+    \item Se T é injetora \Rightarrowker(T) = {0} \Rightarrowdim(Im(T)) = dim(V )
+    \item Se T não é injetora \Rightarrowdim(Im(T)) < dim(V )
+    \item Se T é sobrejetora \RightarrowIm(T) = W \Rightarrowdim(Im(T)) = dim(W)
+    \item Se T não é sobrejetora \Rightarrowdim(Im(T)) < dim(W)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Núcleo, Nulidade, Imagem e Posto}
+Seja T : V \toW uma transformação linear entre espaços vetoriais
+de dimensão finita.
+Definições
+\begin{itemize}
+    \item Núcleo (ker): ker(T) = {v \inV ; T(v) = 0}
+    \item Nulidade: nul(T) = dim(ker(T))
+    \item Imagem (Im): Im(T) = {T(v) ; v \inV }
+    \item Posto: posto(T) = dim(Im(T))
+\end{itemize}
+\begin{block}{Teorema da Dimensão (Forma com nulidade e posto)}
+nul(T) + posto(T) = dim(V )
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: Cálculo de Nulidade e Posto}
+Considere a transformação linear T : R3 \toR2 definida por
+T(⃗x) = A⃗x, onde:
+A =
+1
+2
+3
+0
+1
+1
+
+1. Posto de A (dimensão da imagem)
+Aplicando escalonamento (forma escalonada por linhas), obtemos:
+1
+2
+3
+0
+1
+1
+
+\to
+1
+2
+3
+0
+1
+1
+
+\to
+1
+0
+1
+0
+1
+1
+
+Posto = número de linhas não nulas = 2
+2. Nulidade de A (dimensão do núcleo)
+nulidade(T) = dim(R3) -posto(T) = 3 -2 = 1
+\end{frame}
+
+\end{document}

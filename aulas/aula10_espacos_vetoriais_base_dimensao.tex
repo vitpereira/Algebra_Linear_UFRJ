@@ -1,0 +1,184 @@
+% Aula 10 - Espaços Vetoriais: Base e Dimensão
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 10 -- Espaços Vetoriais: Base e Dimensão}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Definição de Base}
+Seja V (K), +, · um espaço vetorial. Um conjunto ordenado de
+vetores
+{v1, v2, . . . , vn} \subseteqV
+é chamado de uma base de V se satisfaz as duas condições
+seguintes:
+1. Geração de espaço: Todo vetor v \inV pode ser escrito
+como combinação linear de v1, v2, . . . , vn:
+\forallv \inV, \exists\alpha1, . . . , \alphan \inK tal que v = \alpha1v1 + · · · + \alphanvn.
+2. Independência linear: Se
+\alpha1v1 + · · · + \alphanvn = 0,
+então \alpha1 = · · · = \alphan = 0.
+\end{frame}
+
+\begin{frame}{Exemplo 1: Base de R2}
+Sejam os vetores:
+v1 = (1, 0),
+v2 = (0, 1).
+Esses vetores formam uma base de R2 porque:
+\begin{itemize}
+    \item Geração: v = {\alpha1(1, 0) + \alpha2(0, 1); \alpha1, \alpha2 \inR} = {(\alpha1, \alpha2); \alpha1, \alpha2 \inR} = R2.
+    \item Independência linear: \alpha1(1, 0)+\alpha2(0, 1) = (0, 0) \Leftrightarrow(\alpha1, \alpha2) = (0, 0) \Leftrightarrow\alpha1 = 0 e \alpha2 = 0.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 2: Conjunto que Não Forma Base de R3}
+Considere os vetores em R3:
+v1 = (1, 0, 0),
+v2 = (0, 1, 0),
+v3 = (1, 1, 0).
+Verificação:
+\begin{itemize}
+    \item Esses vetores não são linearmente independentes: v3 = v1 + v2.
+    \item Logo, o conjunto {v1, v2, v3} é linearmente dependente.
+    \item Como a independência é condição necessária para ser base, esse conjunto não é base de R3.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 3: Conjunto que Não Forma Base de R3}
+Considere os vetores:
+v1 = (1, 0, 0),
+v2 = (0, 1, 0).
+Verificação:
+\begin{itemize}
+    \item O conjunto {v1, v2} é linearmente independente.
+    \item Porém, a combinação linear desses vetores gera apenas o plano: vet{v1, v2} = {(\alpha1, \alpha2, 0); \alpha1, \alpha2 \inR} \subsetR3.
+    \item Portanto, não gera R3.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 4 – Eliminação em R2}
+Considere o conjunto gerador:
+S = {(-1, 0), (1, 2), (0, 2)}.
+Verificamos que:
+(0, 2) = (-1, 0) + (1, 2).
+Logo:
+\begin{itemize}
+    \item O vetor (0, 2) é combinação linear dos outros dois.
+    \item Pode ser eliminado do conjunto gerador.
+\end{itemize}
+Resultado:
+vet{(-1, 0), (1, 2)} = R2.
+E como (-1, 0) e (1, 2) são linearmente independentes, temos:
+{(-1, 0), (1, 2)} é uma base de R2.
+\end{frame}
+
+\begin{frame}{Teorema: Todas as Bases Têm o Mesmo Número de Vetores}
+\begin{block}{Teorema:}
+Seja V um espaço vetorial finitamente gerado. Então, todas as
+bases de V possuem o mesmo número de vetores.
+Consequência: Esse número é chamado de dimensão de V .
+\end{block}
+\begin{exampleblock}{Exemplo:}
+\begin{itemize}
+    \item Em R3, a base canônica é: {e1 = (1, 0, 0), e2 = (0, 1, 0), e3 = (0, 0, 1)}.
+    \item Outra base possível: {v1 = (1, 1, 0), v2 = (0, 1, 1), v3 = (1, 0, 1)}.
+    \item Ambas têm 3 vetores \Rightarrowdim(R3) = 3.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Definição de Dimensão}
+Seja V (K), +, · um espaço vetorial. Dizemos que V é finitamente
+gerado se existe uma base finita para V .
+Seja B = {v1, v2, . . . , vn} uma base de V . O número de vetores da
+base é sempre o mesmo, qualquer que seja a base.
+\begin{block}{Definição:}
+O número de vetores de uma base de V é chamado de dimensão
+de V e denotado por:
+dim(V ) = n.
+No Exemplo 1:
+dim(R2) = 2.
+\end{block}
+\end{frame}
+
+\begin{frame}{Dimensão do Espaço das Matrizes Simétricas 2 × 2}
+Seja V o espaço vetorial das matrizes simétricas 2 \times 2 com
+entradas em R. Uma matriz simétrica satisfaz A = AT .
+Toda matriz simétrica 2 \times 2 tem a forma:
+A =
+a
+b
+b
+c
+
+,
+com a, b, c \inR.
+Podemos escrever:
+A = a
+1
+0
+0
+0
+
++ b
+0
+1
+1
+0
+
++ c
+0
+0
+0
+1
+
+.
+\begin{block}{Conclusão:}
+\begin{itemize}
+    \item O espaço das matrizes simétricas de ordem 2 é gerado por 3 matrizes linearmente independentes.
+    \item Portanto, dim(V ) = 3.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Definição: Mudança de Base}
+Sejam V (K), +, · um espaço vetorial de dimensão n, e
+B = {v1, . . . , vn}, B′ = {v′
+1, . . . , v′
+n} duas bases de V .
+A mudança de base é o processo de conversão das coordenadas
+de um vetor de uma base B para outra base B′.
+Existe uma matriz invertível P \inKn\timesn tal que, para todo v \inV :
+[v]B′ = P -1[v]B.
+Ou equivalentemente:
+[v]B = P[v]B′.
+\end{frame}
+
+\begin{frame}{Exemplo: Mudança de Base em R2}
+Considere B = {e1, e2} a base canônica de R2, onde:
+e1 = (1, 0),
+e2 = (0, 1).
+Considere B′ = {v1, v2}, com:
+v1 = (1, 1),
+v2 = (1, -1).
+Seja v = (2, 4). Vamos encontrar suas coordenadas em B′.
+Resolvemos:
+(2, 4) = \alpha(1, 1) + \beta(1, -1).
+Sistema:
+(
+\alpha + \beta = 2
+\alpha -\beta = 4
+\Rightarrow\alpha = 3, \beta = -1.
+Logo:
+[v]B′ =
+ 3
+-1
+
+.
+\end{frame}
+
+\end{document}

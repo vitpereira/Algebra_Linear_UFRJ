@@ -1,0 +1,197 @@
+% Aula 11 - Transformações Lineares
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 11 -- Transformações Lineares}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Definição: Domínio, Contradomínio e Imagem de uma Função}
+Seja f : X \toY uma função. Dizemos (veja Figura) que:
+\begin{itemize}
+    \item X é o domínio;
+    \item Y é o contradomínio;
+    \item {y \inY | y = f(x) para algum x \inX} é a imagem da função, denotada por Im(f) ou f(X).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Definição: Transformações Lineares}
+As transformações lineares são funções que mapeiam vetores de
+um espaço vetorial em outro, preservando as operações de soma e
+multiplicação por escalar.
+\begin{block}{Definição: Sejam V e W espaços vetoriais sobre o mesmo corpo}
+K. Uma função F : V \toW é chamada de transformação linear
+se, para todos os vetores u, v \inV e todos os escalares \alpha, \beta \inK,
+vale:
+F(\alpha · u + \beta · v) = \alpha · F(u) + \beta · F(v).
+\end{block}
+\end{frame}
+
+\begin{frame}{Propriedades de Transformações Lineares}
+Sejam F : V \toW uma função entre espaços vetoriais sobre o
+mesmo corpo K. Então, F é uma transformação linear se, e
+somente se:
+F(u + v) = F(u) + F(v)
+(aditividade)
+F(\alphau) = \alphaF(u)
+(homogeneidade de grau 1)
+Para todo:
+\begin{itemize}
+    \item u, v \inV
+    \item \alpha \inK
+\end{itemize}
+\begin{block}{Interpretação econômica: Essas duas propriedades significam}
+que a função F preserva:
+\begin{itemize}
+    \item Combinação de vetores (ex.: fatores de produção),
+    \item Proporcionalidade (ex.: duplicar insumos dobra o produto).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplos de Funções Lineares e Não Lineares}
+\begin{exampleblock}{Exemplo 1 Seja f : R \toR, definida por f(x) = 2x, para todo}
+x \inR.
+f é uma função linear. De fato:
+f(x + y) = 2(x + y) = 2x + 2y = f(x) + f(y),
+f(cx) = 2(cx) = c(2x) = cf(x).
+\end{block}
+\begin{exampleblock}{Exemplo 2 Seja f : R \toR, definida por f(x) = x2, para todo}
+x \inR.
+f não é uma função linear (é uma função não linear), pois não é
+homogênea de grau 1. Por exemplo:
+f(3x) = (3x)2 = 9x2 \neq 3x2 = 3f(x).
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplos de Funções Lineares e Não Lineares (2)}
+\begin{exampleblock}{Exemplo 3 Seja g : R \toR, definida por g(x) = 2x + 1, para todo}
+x \inR.
+g não é uma função linear, pois não é aditiva. De fato:
+g(x+y) = 2(x+y)+1 = 2x+2y+1 = g(x)+g(y)-1 \neq g(x)+g(y).
+Note que g é uma translação da função linear 2x, ou seja, g é uma
+função afim, e mesmo sendo afim, não satisfaz a definição de
+linearidade.
+Outro indício da não linearidade: g(0) = 1 \neq 0. Mostraremos a
+seguir que a condição F(0V ) = 0W é necessária para a linearidade
+(embora não seja suficiente, como mostra o exemplo de x2).
+\end{block}
+\end{frame}
+
+\begin{frame}{Propriedade: A imagem do vetor nulo}
+\begin{block}{Propriedade 5.7. Se F : V \toW é uma transformação linear,}
+então
+F(0V ) = 0W .
+Pela homogeneidade de grau 1, para qualquer u \inV e escalar
+\alpha = 0:
+F(0V ) = F(0 · u) = 0 · F(u) = 0W .
+\end{block}
+\begin{exampleblock}{Exemplo 4 (A aplicação nula): Seja F : V \toW tal que}
+F(v) = 0W , para todo v \inV .
+Então, para quaisquer u, v \inV e escalares \alpha, \beta:
+F(\alphau + \betav) = 0W = \alpha · 0W + \beta · 0W = \alphaF(u) + \betaF(v).
+Logo, F é uma transformação linear.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: T(x, y) = (2x, 3y)}
+Sejam u = (x1, y1), v = (x2, y2) \inR2, e \alpha \inR:
+\begin{itemize}
+    \item T(u + v) = T(x1 + x2, y1 + y2) = (2(x1 + x2), 3(y1 + y2)) = (2x1, 3y1) + (2x2, 3y2) = T(u) + T(v)
+    \item T(\alphau) = T(\alphax1, \alphay1) = (2\alphax1, 3\alphay1) = \alpha(2x1, 3y1) = \alphaT(u)
+\end{itemize}
+\begin{block}{Conclusão: T é uma transformação linear.}
+Domínio e contradomínio: T : R2 \toR2
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: T(x, y) = x −y}
+Sejam u = (x1, y1), v = (x2, y2) \inR2, e \alpha \inR:
+\begin{itemize}
+    \item T(u + v) = (x1 + x2) -(y1 + y2) = (x1 -y1) + (x2 -y2) = T(u) + T(v)
+    \item T(\alphau) = \alphax1 -\alphay1 = \alpha(x1 -y1) = \alphaT(u)
+\end{itemize}
+\begin{block}{Conclusão: T é uma transformação linear.}
+Domínio e contradomínio: T : R2 \toR
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: T(x, y, z) = (x + y, y + z)}
+Sejam u = (x1, y1, z1), v = (x2, y2, z2) \inR3, e \alpha \inR:
+\begin{itemize}
+    \item T(u + v) = (x1 + x2 + y1 + y2, y1 + y2 + z1 + z2) = (x1 + y1, y1 + z1) + (x2 + y2, y2 + z2) = T(u) + T(v)
+    \item T(\alphau) = (\alphax1 + \alphay1, \alphay1 + \alphaz1) = \alphaT(u)
+\end{itemize}
+\begin{block}{Conclusão: T é uma transformação linear.}
+Domínio e contradomínio: T : R3 \toR2
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: T(x) = Ax, A = 1 2 0 −1 }
+Toda multiplicação de vetor por matriz define uma transformação
+linear:
+\begin{itemize}
+    \item T(\alphau + \betav) = A(\alphau + \betav) = \alphaAu + \betaAv = \alphaT(u) + \betaT(v)
+\end{itemize}
+\begin{block}{Conclusão: T é uma transformação linear.}
+Domínio e contradomínio: T : R2 \toR2
+\end{block}
+\end{frame}
+
+\begin{frame}{Função de Produção Linear}
+Considere a transformação:
+T
+L
+K
+
+= aL + bK
+com a, b \inR, onde:
+\begin{itemize}
+    \item L representa trabalho,
+    \item K representa capital.
+\end{itemize}
+Verificação:
+\begin{itemize}
+    \item Preserva soma: T(u + v) = a(L1 + L2) + b(K1 + K2) = T(u) + T(v)
+    \item Preserva multiplicação por escalar: T(ku) = a(kL) + b(kK) = k(aL + bK) = kT(u)
+\end{itemize}
+\begin{block}{Conclusão: T : R2 \toR é uma transformação linear. Aplica-se a}
+modelos com retornos constantes à escala.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo Concreto de Transformação Linear}
+Função de produção linear:
+T
+L
+K
+
+= 2L + 3K
+Vetores de insumo:
+u =
+1
+2
+
+,
+v =
+2
+1
+
+,
+u + v =
+3
+3
+
+Verificação:
+T(u) = 2(1)+3(2) = 8,
+T(v) = 2(2)+3(1) = 7,
+T(u+v) = 2(3)+3(3) = 15
+Logo:
+T(u) + T(v) = 8 + 7 = 15 = T(u + v)
+\end{frame}
+
+\end{document}

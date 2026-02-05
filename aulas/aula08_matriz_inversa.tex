@@ -1,0 +1,511 @@
+% Aula 08 - Matriz Inversa
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 08 -- Matriz Inversa}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Matriz Inversa}
+\begin{block}{Definição}
+Diz-se que uma matriz quadrada A é inversível quando existe uma
+matriz B quadrada, da mesma ordem, tal que:
+AB = I = BA
+No caso afirmativo, B é chamada matriz inversa de A e denotada
+A-1.
+\end{block}
+\begin{alertblock}{Observações}
+\begin{itemize}
+    \item A matriz identidade é inversível e coincide com a sua inversa: I · I = I.
+    \item A matriz nula não é inversível: 0 · B = 0 \neq I, \forallB.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Cálculo da Matriz Inversa}
+\begin{block}{Teorema}
+Seja A uma matriz quadrada de números reais. Então, A é
+inversível se e somente se det(A) \neq 0. No caso afirmativo:
+A-1 =
+1
+det(A) · adj(A)
+onde adj(A) é a matriz adjunta de A.
+\end{block}
+\begin{block}{Propriedade do determinante}
+Para uma matriz inversível A:
+det(A-1) =
+1
+det(A)
+\end{block}
+\end{frame}
+
+\begin{frame}{Propriedades de Matrizes Inversíveis}
+Produto de matrizes inversíveis
+Se An\timesn e Bn\timesn são inversíveis, então AB é inversível e:
+(AB)-1 = B-1A-1
+Transposição de matriz inversível
+Se A é inversível, então AT é inversível e:
+(AT )-1 = (A-1)T
+\begin{block}{Interpretação}
+\begin{itemize}
+    \item A inversa do produto é o produto das inversas na ordem inversa
+    \item A transposta da inversa é igual à inversa da transposta
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo Prático}
+\begin{block}{Questão}
+Determine se a matriz A =
+ 6
+2
+11
+4
+
+é inversível ou não, e calcule
+sua inversa no caso afirmativo.
+\end{block}
+\begin{block}{Solução}
+Passo 1: Calculamos o determinante de A:
+det(A) = 6 · 4 -2 · 11
+= 24 -22
+= 2
+Como det(A) \neq 0, a matriz A é inversível.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo Prático (continuação)}
+\begin{block}{Solução (continuação)}
+Passo 2: Calculamos a matriz adjunta:
+adj(A) =
+ 4
+-2
+-11
+6
+
+Passo 3: Calculamos a inversa usando a fórmula
+A-1 =
+1
+det(A) · adj(A):
+A-1 = 1
+2 ·
+ 4
+-2
+-11
+6
+
+=
+
+2
+-1
+-11/2
+3
+
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo Prático (continuação)}
+Verificação
+Podemos verificar multiplicando A · A-1:
+A · A-1 =
+ 6
+2
+11
+4
+
+·
+
+2
+-1
+-11/2
+3
+
+=
+1
+0
+0
+1
+
+= I
+\end{frame}
+
+\begin{frame}{Método Alternativo: Resolução de Sistema}
+Método AX = I
+Para encontrar A-1, podemos resolver o sistema matricial
+AX = I, onde:
+A =
+ 6
+2
+11
+4
+
+X =
+x11
+x12
+x21
+x22
+
+= A-1
+Equivale a resolver dois sistemas lineares:
+A
+x11
+x21
+
+=
+1
+0
+
+A
+x12
+x22
+
+=
+0
+1
+
+\end{frame}
+
+\begin{frame}{Método Alternativo: Resolução de Sistema (continuação)}
+Resolvendo o primeiro sistema
+ 6
+2
+11
+4
+ x11
+x21
+
+=
+1
+0
+
+6x11 + 2x21 = 1
+11x11 + 4x21 = 0
+Da segunda equação: x21 = -11
+4 x11
+\end{frame}
+
+\begin{frame}{Método Alternativo: Resolução de Sistema (continuação)}
+Resolvendo o primeiro sistema
+Substituindo na primeira:
+6x11 + 2
+
+-11
+4 x11
+
+= 1
+6x11 -22
+4 x11 = 1
+24 -22
+4
+x11 = 1
+2
+4x11 = 1
+x11 = 2
+Logo, x21 = -11
+4 (2) = -11
+2
+\end{frame}
+
+\begin{frame}{Método Alternativo: Resolução de Sistema}
+Resolvendo o segundo sistema
+ 6
+2
+11
+4
+ x12
+x22
+
+=
+0
+1
+
+6x12 + 2x22 = 0
+11x12 + 4x22 = 1
+Da primeira equação: x12 = -2
+6x22 = -1
+3x22
+\end{frame}
+
+\begin{frame}{Método Alternativo: Resolução de Sistema (conclusão)}
+Resolvendo o segundo sistema
+Substituindo na segunda:
+11
+
+-1
+3x22
+
++ 4x22 = 1
+-11
+3 x22 + 4x22 = 1
+12 -11
+3
+x22 = 1
+1
+3x22 = 1
+x22 = 3
+Logo, x12 = -1
+3(3) = -1
+Resultado final
+A-1 =
+x11
+x12
+x21
+x22
+
+=
+
+2
+-1
+-11/2
+3
+
+\end{frame}
+
+\begin{frame}{Regra de Cramer para Matriz Inversa}
+A Regra de Cramer
+Para um sistema linear Ax = b com det(A) \neq 0, a solução é dada:
+xi = det(Ai)
+det(A)
+onde Ai é a matriz A com a coluna i substituída pelo vetor b.
+Aplicação para Matriz Inversa
+Para encontrar a matriz inversa A-1, aplicamos a Regra de Cramer
+aos sistemas:
+A-1 =
+
+
+
+
+det(A11)
+det(A)
+det(A12)
+det(A)
+· · ·
+det(A21)
+det(A)
+det(A22)
+det(A)
+· · ·
+...
+...
+...
+
+
+
+
+onde Aij é a matriz A com a coluna j substituída pelo vetor
+unitário ei.
+\end{frame}
+
+\begin{frame}{Aplicação da Regra de Cramer ao Exemplo}
+\begin{exampleblock}{Exemplo: A =}
+
+6
+2
+11
+4
+
+Para a primeira coluna de A-1, resolvemos Ax = e1 =
+1
+0
+
+:
+x11 =
+det
+1
+2
+0
+4
+
+det(A)
+= 1 · 4 -2 · 0
+2
+= 4
+2 = 2
+x21 =
+det
+ 6
+1
+11
+0
+
+det(A)
+= 6 · 0 -1 · 11
+2
+= -11
+2
+\end{block}
+\end{frame}
+
+\begin{frame}{Aplicação da Regra de Cramer ao Exemplo}
+\begin{exampleblock}{Exemplo: A =}
+
+6
+2
+11
+4
+
+Para a segunda coluna de A-1, resolvemos Ax = e2 =
+0
+1
+
+:
+x12 =
+det
+0
+2
+1
+4
+
+det(A)
+= 0 · 4 -2 · 1
+2
+= -2
+2 = -1
+x22 =
+det
+ 6
+0
+11
+1
+
+det(A)
+= 6 · 1 -0 · 11
+2
+= 6
+2 = 3
+Resultado final
+A-1 =
+x11
+x12
+x21
+x22
+
+=
+
+2
+-1
+-11/2
+3
+
+\end{block}
+\end{frame}
+
+\begin{frame}{Vantagens da Regra de Cramer para Sistemas Lineares}
+Para um sistema linear Ax = b com det(A) \neq 0:
+\begin{itemize}
+    \item Solução direta: Fornece uma fórmula explícita para cada variável sem necessidade de resolver o sistema completo
+    \item Independência de variáveis: Permite calcular qualquer variável específica sem resolver para as outras
+    \item Expressão analítica: Ideal para demonstrações teóricas e derivações matemáticas
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Aplicação: Modelo de Insumo-Produto de Leontief}
+O Modelo Econômico
+O modelo de insumo-produto de Wassily Leontief (Prêmio Nobel de
+Economia) descreve as interdependências entre diferentes setores
+da economia. A matriz inversa é fundamental neste modelo.
+\begin{block}{Formulação Matemática}
+Se x é o vetor de produção total, d é o vetor de demanda final e A
+é a matriz de coeficientes técnicos (onde aij representa quanto do
+produto i é necessário para produzir uma unidade do produto j),
+então:
+x = Ax + d
+(I -A)x = d
+x = (I -A)-1d
+A matriz (I -A)-1 é chamada matriz de Leontief ou matriz de
+impacto total.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo Simplificado do Modelo de Insumo-Produto}
+Considere uma economia com dois setores: agricultura e
+manufatura. A matriz de coeficientes técnicos é:
+A =
+0.2
+0.4
+0.3
+0.1
+
+onde:
+\begin{itemize}
+    \item a11 = 0.2: A agricultura usa 0.2 unidades de seus próprios produtos por unidade produzida
+    \item a12 = 0.4: A manufatura usa 0.4 unidades de produtos agrícolas por unidade produzida
+    \item a21 = 0.3: A agricultura usa 0.3 unidades de produtos manufaturados por unidade produzida
+    \item a22 = 0.1: A manufatura usa 0.1 unidades de seus próprios produtos por unidade produzida
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo Simplificado do Modelo de Insumo-Produto (Continuação)}
+Cálculo da Matriz de Leontief
+I -A =
+1
+0
+0
+1
+
+-
+0.2
+0.4
+0.3
+0.1
+
+=
+ 0.8
+-0.4
+-0.3
+0.9
+
+det(I -A) = 0.8 · 0.9 -(-0.4) · (-0.3) = 0.72 -0.12 = 0.6
+(I -A)-1 =
+1
+det(I -A) · adj(I -A)
+= 1
+0.6 ·
+0.9
+0.4
+0.3
+0.8
+
+=
+1.5
+0.67
+0.5
+1.33
+
+\end{frame}
+
+\begin{frame}{Exemplo Simplificado do Modelo de Insumo-Produto (Continuação)}
+\begin{block}{Interpretação Econômica}
+Se a demanda final for d =
+1000
+800
+
+(1000 unidades agrícolas e
+800 manufaturadas), a produção total necessária será:
+x = (I -A)-1d
+=
+1.5
+0.67
+0.5
+1.33
+ 1000
+800
+
+=
+1500 + 536
+500 + 1064
+
+=
+2036
+1564
+
+Portanto, para atender esta demanda final, o setor agrícola precisa
+produzir 2036 unidades e o setor de manufatura 1564 unidades.
+\end{block}
+\end{frame}
+
+\end{document}

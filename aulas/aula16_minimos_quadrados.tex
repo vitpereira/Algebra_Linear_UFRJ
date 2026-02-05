@@ -1,0 +1,217 @@
+% Aula 16 - Produto Interno: Mínimos Quadrados
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 16 -- Produto Interno: Mínimos Quadrados}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Exemplo 1 – Refeição com restrições nutricionais}
+Um paciente deve consumir uma refeição com arroz e carne,
+totalizando:
+\begin{itemize}
+    \item 150g de alimento, 450 Kcal e 25g de gordura. Sabemos que:
+    \item 1g de arroz: 2.5 Kcal e 0.03g de gordura;
+    \item 1g de carne: 3.1 Kcal e 0.21g de gordura. Seja x a quantidade de arroz (g) e y a de carne (g). Obtemos o sistema:      x + y = 150 2.5x + 3.1y = 450 0.03x + 0.21y = 25 Ou, na forma matricial aumentada:   1 1 150 2.5 3.1 450 0.03 0.21 25  
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 1 – Solução Aproximada}
+Esse sistema não possui solução exata. No entanto, buscamos uma
+quase-solução.
+Considere x = 38g de arroz e y = 113g de carne. Então:
+
+
+1
+1
+2.5
+3.1
+0.03
+0.21
+
+
+ 38
+113
+
+=
+
+
+151
+445.3
+24.87
+
+
+\begin{block}{Interpretação:}
+\begin{itemize}
+    \item 151g de alimento (erro de 1g),
+    \item 445.3 Kcal (erro de 4.7),
+    \item 24.87g de gordura (erro de 0.13g).
+\end{itemize}
+\end{block}
+\begin{block}{Conclusão: Erros nutricionalmente irrelevantes. Essa é uma}
+\end{block}
+\begin{block}{solução aceitável para fins práticos.}
+\end{block}
+\end{frame}
+
+\begin{frame}{O que fazer quando b /∈Im(A)?}
+Neste caso, não existe z tal que Az = b.
+Consequência: A equação Az = b não tem solução exata, e assim
+d(Az, b) \neq 0 para todo z no domínio de A.
+O que fazer?
+A melhor alternativa é minimizar a distância entre Az e b:
+min
+z
+d(Az, b)
+Como resolver: Conforme vimos anteriormente, devemos
+encontrar z tal que:
+Az = PIm(A)b
+Ou seja, projetamos b sobre o subespaço imagem de A e
+resolvemos Az com o novo lado direito.
+\end{frame}
+
+\begin{frame}{Slide 5}
+Fonte: [CG] página 147
+\end{frame}
+
+\begin{frame}{Mínimos Quadrados}
+A equação A⃗z = ⃗b (ou, equivalentemente, ⃗b -A⃗z = ⃗0) pode não
+ter solução,
+mas sempre é possível minimizar ∥⃗b -A⃗z∥(ou,
+equivalentemente, ∥⃗b -A⃗z∥2).
+\begin{block}{Definição (mínimos quadrados)}
+A solução no sentido dos mínimos quadrados do sistema A⃗z = ⃗b é
+aquela que minimiza o quadrado do resíduo associado a ⃗z, onde:
+⃗r = ⃗b -A⃗z
+Note que:
+∥⃗r∥2 =
+X
+i
+r2
+i
+Daí o nome “mínimos quadrados”.
+\end{block}
+\end{frame}
+
+\begin{frame}{Mínimos Quadrados e Projeção}
+min
+⃗z\inRn ∥⃗b -A⃗z∥=
+min
+⃗y\inIm(A) ∥⃗b -⃗y∥
+A⃗z = ⃗y = PIm(A)⃗b
+Mínimos Quadrados:
+⃗z é solução de A⃗z = ⃗b no sentido dos mínimos quadrados
+\Leftarrow\Rightarrow
+⃗z é solução (no sentido clássico) de:
+A⃗z = PIm(A)⃗b
+\end{frame}
+
+\begin{frame}{Mínimos Quadrados}
+⃗r = ⃗b -A⃗z = ⃗b -PIm(A)⃗b
+= (I -PIm(A))⃗b = PIm(A)⊥⃗b = Pker(AT )⃗b \inker(AT )
+⃗0 = AT⃗r = AT (⃗b -A⃗z) = AT⃗b -AT A⃗z
+A⃗z = PIm(A)⃗b
+\Leftrightarrow
+AT A⃗z = AT⃗b
+\end{frame}
+
+\begin{frame}{Oferta de Laranja em Função do Preço}
+Considere os dados observados:
+Preço (R$)
+Oferta (toneladas)
+1
+1,5
+5
+2
+10
+3
+20
+5
+50
+9
+100
+20
+Suponha que exista uma relação linear entre a oferta y e o preço x
+da laranja. Desejamos estimar a função linear:
+y = k + mx
+\end{frame}
+
+\begin{frame}{Solução por Mínimos Quadrados – Oferta de Laranja}
+Queremos ajustar uma reta y = k + mx aos dados:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+k + 1m = 1,5
+k + 5m = 2
+k + 10m = 3
+k + 20m = 5
+k + 50m = 9
+k + 100m = 20
+Este sistema é impossível. Consideremos a aproximação por
+mínimos quadrados:
+A =
+
+
+1
+1
+1
+5
+1
+10
+1
+20
+1
+50
+1
+100
+
+
+,
+b =
+
+
+1,5
+2
+3
+5
+9
+20
+
+
+,
+z =
+ k
+m
+
+\end{frame}
+
+\begin{frame}{Solução por Mínimos Quadrados – Oferta de Laranja}
+Devemos resolver AT Az = AT b com auxílio de software.
+Obtemos: z = (1,05, 0,18). Portanto, k = 1,05 e m = 0,18.
+A equação da reta aproximada é:
+y = 1,05 + 0,18x
+Para x = 25, temos:
+y = 1,05 + 0,18 · 25 = 5,55 toneladas
+\end{frame}
+
+\end{document}

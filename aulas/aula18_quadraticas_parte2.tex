@@ -1,0 +1,201 @@
+% Aula 18 - Formas Quadráticas -- Parte 2
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 18 -- Formas Quadráticas -- Parte 2}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Classificação}
+\begin{block}{Definição A forma quadrática Q : Rn \toR é dita:}
+\begin{itemize}
+    \item Não negativa definida se Q(x) \geq0, \forallx \inRn.
+    \item Positiva definida se Q(x) > 0, \forallx \neq 0.
+    \item Não positiva definida se Q(x) \leq0, \forallx \inRn.
+    \item Negativa definida se Q(x) < 0, \forallx \neq 0.
+    \item Indefinida se existem x, y \inRn tais que Q(x) < 0 e Q(y) > 0. Fixada uma matriz simétrica A \inRn\timesn, temos uma forma quadrática associada: Q(x) = ⟨Ax, x⟩, x \inRn Assim, classifica-se uma matriz simétrica como:
+    \item Semidefinida positiva, definida positiva, semidefinida negativa, definida negativa ou indefinida
+    \item conforme a forma quadrática associada Q(x) for, respectivamente, não negativa definida, positiva definida, não positiva definida, negativa definida ou indefinida.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo — Classificação}
+Considere a forma quadrática:
+Q(x) = x2
+1 -4x1x2 + 5x2
+2,
+x = (x1, x2) \inR2
+\begin{block}{Solução: Reescrevendo:}
+Q(x) = x2
+1 -4x1x2 + 5x2
+2
+= x2
+1 -4x1x2 + 4x2
+2 + x2
+2
+= (x1 -2x2)2 + x2
+2 \geq0,
+\forallx \inR2
+Note que Q(x) = 0 se, e somente se:
+(x1 -2x2)2 + x2
+2 = 0 \Rightarrowx1 = 0, x2 = 0 \Rightarrowx = (0, 0)
+Portanto, Q é positiva definida.
+A matriz associada à forma quadrática é:
+A =
+ 1
+-2
+-2
+5
+
+Assim, A é definida positiva, pois Q(x) = ⟨Ax, x⟩e Q é positiva
+definida.
+\end{block}
+\end{frame}
+
+\begin{frame}{Teorema — Classificação por Autovalores}
+Sejam A uma matriz simétrica que representa a forma quadrática
+Q, e \lambda1, \lambda2, . . . , \lambdan os autovalores de A. Então:
+1. Q (e A) é não-negativa definida \Leftarrow\Rightarrow\lambdai \geq0, \foralli;
+2. Q (e A) é positiva definida \Leftarrow\Rightarrow\lambdai > 0, \foralli;
+3. Q (e A) é não-positiva definida \Leftarrow\Rightarrow\lambdai \leq0, \foralli;
+4. Q (e A) é negativa definida \Leftarrow\Rightarrow\lambdai < 0, \foralli;
+5. Q (e A) é indefinida \Leftarrow\Rightarrowexistem i e j tais que \lambdai < 0 e
+\lambdaj > 0.
+Ou seja: a classificação da forma quadrática pode ser feita a partir
+do sinal dos autovalores da matriz simétrica associada.
+\end{frame}
+
+\begin{frame}{Exemplo — Cálculo dos Autovalores}
+Considere a matriz simétrica:
+A =
+ 1
+-2
+-2
+5
+
+Vamos calcular seus autovalores resolvendo o polinômio
+característico:
+pA(\lambda) = det(A -\lambdaI) =
+1 -\lambda
+-2
+-2
+5 -\lambda
+= (1 -\lambda)(5 -\lambda) -4
+= 5 -5\lambda -\lambda + \lambda2 -4 = \lambda2 -6\lambda + 1
+Resolvendo pA(\lambda) = 0:
+\lambda = 6 \pm \sqrt36 -4 · 1 · 1
+2
+= 6 \pm
+\sqrt
+32
+2
+= 6 \pm 4
+\sqrt
+2
+2
+= 3 \pm 2
+\sqrt
+2
+\Rightarrow\lambda1 = 3 + 2
+\sqrt
+2,
+\lambda2 = 3 -2
+\sqrt
+2
+Como \lambda1, \lambda2 > 0, concluímos que:
+A é definida positiva
+\end{frame}
+
+\begin{frame}{Exemplo — Variância de Portfólio}
+Considere três ativos financeiros: X1, X2, X3.
+Seja:
+\begin{itemize}
+    \item \sigma2 i : variância do retorno do ativo Xi
+    \item xi \geq0: proporção do capital investida em Xi, com x1 + x2 + x3 = 1
+    \item \sigmaij = \sigmaji: covariância entre os retornos de Xi e Xj A variância do portfólio, denotada por v(x) = \sigma2 p, pode ser escrita como: v(x) = xT Ax onde: xT = (x1, x2, x3), A =   \sigma11 \sigma12 \sigma13 \sigma21 \sigma22 \sigma23 \sigma31 \sigma32 \sigma33  
+\end{itemize}
+\begin{block}{Conclusão: v(x) é uma forma quadrática que expressa a}
+variância total do portfólio em função da alocação x e da matriz
+de covariâncias A.
+\end{block}
+\end{frame}
+
+\begin{frame}{Relação com Forma Positiva Definida}
+Seja v(x) = xT Ax a variância de um portfólio, com:
+\begin{itemize}
+    \item A: matriz de covariância (simétrica),
+    \item x \neq 0: vetor de alocação com xi \geq0 e P xi = 1. Como v(x) \geq0 para todo x, e v(x) = 0 \Leftarrow\Rightarrowx = 0, temos: v(x) > 0, \forallx \neq 0 \RightarrowA é positiva definida
+\end{itemize}
+\begin{block}{Conclusão: A matriz de covariância A é positiva definida quando}
+há variância positiva em todos os ativos e não há redundância
+linear entre eles.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo Numérico — Variância de Portfólio}
+Considere um portfólio com os seguintes dados:
+\begin{itemize}
+    \item Pesos dos ativos: x =   0,5 0,3 0,2  
+    \item Matriz de covariância dos retornos: A =   0,04 0,01 0,00 0,01 0,09 0,02 0,00 0,02 0,16   A variância da carteira é dada por: v(x) = xT Ax xT Ax = 0,52·0,04+2·0,5·0,3·0,01+0,32·0,09+2·0,3·0,2·0,02+0,22·0,16 = 0,01 + 0,003 + 0,0081 + 0,0024 + 0,0064 = 0,0299
+\end{itemize}
+\begin{block}{Conclusão: A variância do portfólio é aproximadamente 0,0299. A}
+volatilidade (desvio-padrão) é \sqrt0,0299 ≈0,173.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo — Hessiana e Forma Quadrática}
+Seja f : Rn \toR uma função de classe C2. No ponto a \inRn:
+\begin{itemize}
+    \item A matriz Hessiana simétrica de f é: Hf(a) =  ∂2f ∂xi∂xj (a) 
+    \item Define uma forma quadrática: Q(v) = ⟨Hf(a)v, v⟩= X i,j ∂2f ∂xi∂xj (a)vivj Fórmula de Taylor de 2ª ordem: f(a + v) = f(a) + ⟨∇f(a), v⟩+ 1 2Q(v) + r(v) com limv\to0 r(v) ∥v∥2 = 0 Se a é ponto crítico (∇f(a) = 0), então: f(a + v) -f(a) ≈1 2Q(v) Classificação:
+    \item Se Q é positiva definida temos um mínimo local.
+    \item Se Q é negativa definida temos um máximo local.
+    \item Se Q é indefinida temos um ponto de sela.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Classificação pelo Sinal da Forma Quadrática}
+Seja f(x, y) = x2 + 4xy + 5y2
+1. Ponto crítico: ∇f(x, y) = 0 \Rightarrow(0, 0)
+2. Hessiana:
+H =
+2
+4
+4
+10
+
+3. Forma quadrática:
+Q(v) = vT Hv = 2v2
+1 + 8v1v2 + 10v2
+2 = (v1 + 2v2)2 + 6v2
+2 \geq0
+4. Conclusão: Q(v) > 0 para todo v \neq 0
+Q é positiva definida
+(0, 0) é mínimo local de f
+\end{frame}
+
+\begin{frame}{Exemplo Numérico: Classificação com Hessiana}
+Considere f(x, y) = x2 + 4xy + 5y2.
+1. Gradiente:
+∇f(x, y) = (2x + 4y, 4x + 10y) \RightarrowPonto crítico: (0, 0)
+2. Hessiana:
+Hf(x, y) =
+2
+4
+4
+10
+
+3. Autovalores:
+\lambda = 6 \pm 4
+\sqrt
+2 \Rightarrowpositivos \RightarrowHf(0, 0) é positiva definida
+\begin{block}{Conclusão: (0, 0) é um mínimo local de f.}
+\end{block}
+\end{frame}
+
+\end{document}

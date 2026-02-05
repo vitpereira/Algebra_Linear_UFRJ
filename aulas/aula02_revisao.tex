@@ -1,0 +1,156 @@
+% Aula 02 - Revisão
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 02 -- Revisão}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Álgebra}
+\begin{itemize}
+    \item Estudo de símbolos e suas regras de manipulação.
+    \item Inclui equações, expressões algébricas e outras estruturas algébricas.
+    \item Exemplo:
+    \item Equações polinomiais: x2 -5x + 6 = 0.
+    \item Manipulação de expressões algébricas: (a + b)2 = a2 + 2ab + b2
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Álgebra Linear}
+\begin{itemize}
+    \item A álgebra linear é um ramo específico da álgebra que estuda vetores, matrizes e espaços vetoriais.
+    \item Analisa como as transformações lineares (como rotações e escalamentos) afetam os vetores e sistemas de equações lineares.
+    \item Exemplos de tópicos em álgebra linear:
+    \item Matrizes e determinantes
+    \item Sistemas de equações lineares
+    \item Espaços vetoriais e bases
+    \item Autovalores e autovetores
+    \item Transformações lineares
+    \item Aplicada em engenharia, economia, computação gráfica, machine learning e em outras áreas.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Relação entre Álgebra Linear e Geometria Analítica}
+\begin{itemize}
+    \item Geometria analítica representa pontos, retas e planos em coordenadas.
+    \item Álgebra linear fornece ferramentas para manipulação geométrica.
+    \item Vetores, matrizes e sistemas lineares modelam relações espaciais.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Plano Cartesiano}
+\begin{itemize}
+    \item O plano cartesiano é um sistema de coordenadas que permite representar pontos, retas e figuras geométricas
+    \item Os pontos são identificados por coordenadas (x, y) ou (x, y, z)
+    \item As coordenadas do plano cartesiano recebem os seguintes nomes:
+    \item x : Abscissa (representa a posição no eixo horizontal).
+    \item y : Ordenada (representa a posição no eixo vertical).
+    \item z : Cota ou Aplicada (representa a posição no eixo de profundidade, no caso do espaço tridimensional) Origem do Nome: O nome “cartesiano” vem de René Descartes (1596-1650), o pai da Geometria Analítica. Cartesiano deriva de Cartesius, a versão latinizada de Descartes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Espaço Euclidiano}
+\begin{itemize}
+    \item Os espaços euclidianos são espaços geométricos que seguem os princípios estabelecidos por Euclides, o matemático grego. Eles são caracterizados por possuírem:
+    \item Coordenadas cartesianas (representação por pontos com n coordenadas).
+    \item Distância euclidiana (métrica baseada no Teorema de Pitágoras).
+    \item Operações de álgebra linear (como soma de vetores e produto escalar).
+    \item O espaço euclidiano mais comum é o plano cartesiano (R2) e o espaço tridimensional (R3). Em geral, o espaço euclidiano de dimensão n é representado por Rn.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Coordenadas Cartesianas - Rstudio}
+
+\end{frame}
+
+\begin{frame}{Distância Euclidiana - Rstudio}
+
+\end{frame}
+
+\begin{frame}{Cálculo da Distância Euclidiana}
+Considere os dois pontos P1(2, 3) e P2(5, 7). A fórmula para
+calcular a distância euclidiana entre dois pontos no plano é:
+d(P1, P2) =
+p
+(x2 -x1)2 + (y2 -y1)2
+Substituindo as coordenadas dos pontos P1(2, 3) e P2(5, 7):
+d(P1, P2) =
+p
+(5 -2)2 + (7 -3)2
+d(P1, P2) =
+p
+32 + 42
+d(P1, P2) =
+\sqrt
+9 + 16
+d(P1, P2) =
+\sqrt
+25
+d(P1, P2) = 5
+Logo, a distância euclidiana entre os pontos P1 e P2 é 5 unidades.
+\end{frame}
+
+\begin{frame}{Soma de Vetores}
+Considere os dois vetores v1 = (2, 3) e v2 = (4, 1).
+A soma de vetores é dada por:
+v1 + v2 = (2, 3) + (4, 1) = (2 + 4, 3 + 1) = (6, 4)
+Ou seja, o vetor resultante v1 + v2 é o vetor (6, 4).
+v1 = (2, 3)
+v2 = (4, 1)
+v1 + v2 = (6, 4)
+\end{frame}
+
+\begin{frame}{Soma de Vetores - Rstudio}
+
+\end{frame}
+
+\begin{frame}{Exemplo Simples: Interseção de Duas Retas}
+
+\end{frame}
+
+\begin{frame}{Exemplo Simples: Interseção de Duas Retas}
+Considere as equações das retas:
+y = 2x + 1
+y = -x + 4
+Igualando as equações:
+2x + 1 = -x + 4
+3x = 3
+x = 1
+Substituindo em uma das equações:
+y = 2(1) + 1 = 3
+Assim, as retas se interceptam no ponto (1, 3).
+\end{frame}
+
+\begin{frame}{Funções de Demanda e Oferta}
+A quantidade demandada e ofertada de carne bovina são dadas
+por:
+QD = 500 -10P
+(1)
+QS = -100 + 20P
+(2)
+O equilíbrio ocorre quando QD = QS.
+\end{frame}
+
+\begin{frame}{Funções de Demanda e Oferta}
+
+\end{frame}
+
+\begin{frame}{Cálculo do Equilíbrio}
+Igualando demanda e oferta:
+500 -10P = -100 + 20P
+(3)
+Resolvendo para P:
+600 = 30P \RightarrowP = 20
+(4)
+Substituindo em qualquer equação:
+Q = 500 -10(20) = 300
+(5)
+Assim, o preço de equilíbrio é P = 20 e a quantidade de equilíbrio
+é Q = 300.
+\end{frame}
+
+\end{document}

@@ -1,0 +1,484 @@
+% Aula 05 - Matrizes
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 05 -- Matrizes}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{O que é o determinante?}
+\begin{block}{Definição}
+O determinante é uma função que associa a cada matriz real
+quadrada A um número denotado por det(A).
+Matematicamente: det : {matrizes quadradas} \toR
+\end{block}
+\begin{exampleblock}{Exemplo para matriz 2 \times 2}
+Para A =
+a
+b
+c
+d
+
+, temos det(A) = ad -bc
+\end{block}
+\end{frame}
+
+\begin{frame}{Usos do determinante}
+1. Caracterização de matrizes não-invertíveis
+\begin{itemize}
+    \item Uma matriz é invertível se e somente se det(A) \neq 0
+    \item Matrizes com det(A) = 0 são chamadas singulares
+    \item Fundamental para o estudo de autovalores e autovetores 2. Determinação de autovalores Veremos mais adiante
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Interpretação Geométrica}
+O determinante de uma matriz
+2 \times 2 representa a área do
+paralelogramo formado pelos
+vetores coluna da matriz.
+Para uma matriz 3 \times 3,
+representa o volume do
+paralelepípedo.
+x
+y
+v1
+v2
+Área = det(A)
+\end{frame}
+
+\begin{frame}{Regra de Sarrus para Determinantes}
+Fonte: Cabral e Goldfeld (2021) pag. 174
+A regra de Sarrus não generaliza para dimensão maior que 3: Não
+existe procedimento semelhante a este para matrizes 4 \times 4.
+\end{frame}
+
+\begin{frame}{Definição do Determinante para maior dimensão}
+Seja A = [aij]n\timesn uma matriz quadrada de números reais. O
+número real det(A), determinante de A (também denotado |A|),
+pode ser definido recursivamente:
+\begin{itemize}
+    \item Se n = 1, então det(A) = a11.
+    \item Se n > 1, então det(A) = n X j=1 aij∆ij, para um i qualquer fixado, onde ∆ij = (-1)i+j det(Aij) e Aij é a submatriz quadrada de ordem n -1 obtida de A suprimindo a linha i e a coluna j. O número ∆ij é chamado cofator de aij.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Desenvolvimento de Laplace}
+A independência do valor do determinante em função da linha
+escolhida nesta definição recursiva, e inclusive a possibilidade de
+obter o mesmo valor fixando uma coluna j, é conhecida como
+desenvolvimento de Laplace para o cálculo do determinante.
+Essa propriedade segue da definição formal do determinante
+atribuída a Leibniz:
+det(A) =
+X
+\rho
+(-1)J\rhoa1j1a2j2 · · · anjn,
+onde (j1, j2, . . . , jn) representa uma permutação dos n naturais
+1, 2, . . . , n, indexada por \rho, e J\rho conta o número de inversões de
+ordem nessa permutação. O somatório percorre todas as n!
+permutações possíveis.
+\end{frame}
+
+\begin{frame}{Determinante de Ordem 2}
+Partindo da definição recursiva e fixando a linha um, tem-se, para
+ordem 2:
+a11
+a12
+a21
+a22
+= a11(-1)1+1 a22
++a12(-1)1+2 a21
+= a11a22-a12a21.
+Por exemplo,
+a
+0
+0
+b
+= ab,
+1
+2
+3
+4
+= 1 · 4 -2 · 3 = -2.
+Note que det(A2\times2) é um somatório com dois termos, e que cada
+termo desse somatório é o produto de dois elementos da matriz:
+um de cada linha e um de cada coluna, sem repetição.
+Fixada a escolha por linhas em ordem ascendente (1, 2), no
+primeiro termo encontramos a escolha coluna 1 e coluna 2
+respectivamente, o que corresponde à ordem natural \rho1 = (1, 2) e,
+no segundo termo, encontramos a escolha coluna 2 e coluna 1
+respectivamente, que indica uma inversão da ordem natural
+\rho2 = (2, 1). O sinal negativo desse segundo termo está associado a
+esta inversão de ordem.
+\end{frame}
+
+\begin{frame}{Determinante de Ordem 3}
+Vejamos ainda o caso da matriz A ser de ordem 3. São 3! = 6
+formas possíveis de ordenar os naturais 1, 2, 3 com três
+permutações pares e três ímpares como mostra a tabela a seguir:
+\rho
+J\rho
+(-1)J\rho
+(1 2 3)
+0
+1
+(2 3 1)
+2
+1
+(3 1 2)
+2
+1
+(3 2 1)
+3
+-1
+(1 3 2)
+1
+-1
+(2 1 3)
+1
+-1
+Table: Permutações de (1 2 3)
+\end{frame}
+
+\begin{frame}{Determinante de Ordem 3}
+Logo, a definição formal (de Leibniz) do determinante nos leva à
+fórmula:
+det(A3\times3) =
+X
+\rho
+(-1)J\rhoa1j1a2j2a3j3 = a11a22a33+a12a23a31+a13a21a32
+-a13a22a31 -a11a23a32 -a12a21a33.
+Se tiramos em evidência os elementos da linha um, por exemplo,
+obtemos a fórmula equivalente a seguir que corresponde à
+decomposição de Laplace para o cálculo do determinante pela linha
+um:
+det(A3\times3) = a11(a22a33 -a23a32) -a12(a21a33 -a23a31)
++a13(a21a32 -a22a31)
+= a11∆11 -a12(-∆12) + a13∆13
+= a11∆11 + a12∆12 + a13∆13
+\end{frame}
+
+\begin{frame}{Decomposição de Laplace}
+Seja a matriz:
+A =
+
+
+a11
+a12
+a13
+a21
+a22
+a23
+a31
+a32
+a33
+
+
+De fato,
+A11 =
+a22
+a23
+a32
+a33
+
+,
+\Rightarrow
+∆11 = (-1)1+1 det A11 = a22a33 -a23a32;
+A12 =
+a21
+a23
+a31
+a33
+
+,
+\Rightarrow
+∆12 = (-1)1+2 det A12 = -(a21a33 -a23a31);
+A13 =
+a21
+a22
+a31
+a32
+
+,
+\Rightarrow
+∆13 = (-1)1+3 det A13 = a21a32 -a22a31.
+\end{frame}
+
+\begin{frame}{Propriedades do Determinante}
+\begin{block}{Propriedade 1: Se todos os elementos de uma linha (ou coluna)}
+forem zero, então o determinante da matriz será zero.
+det
+
+
+1
+2
+3
+0
+0
+0
+4
+5
+6
+
+= 0
+\end{block}
+\begin{block}{Propriedade 2: O determinante de uma matriz é igual ao}
+determinante de sua transposta.
+det
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+= det
+
+
+1
+4
+7
+2
+5
+8
+3
+6
+9
+
+
+\end{block}
+\begin{block}{Propriedade 3: Intercambiando duas linhas ou colunas, o}
+determinante muda de sinal.
+det
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+= -det
+
+
+4
+5
+6
+1
+2
+3
+7
+8
+9
+
+
+\end{block}
+\end{frame}
+
+\begin{frame}{Propriedades do Determinante}
+\begin{block}{Propriedade 4: Se cada elemento de uma linha ou coluna for}
+multiplicado por um escalar \lambda, então o determinante é multiplicado
+por \lambda.
+A =
+1
+2
+3
+4
+
+,
+\lambda = 2
+det(\lambdaA) = \lambda det(A) = 2 \times (-2) = -4
+\end{block}
+\begin{block}{Propriedade 5: Se duas linhas ou colunas de uma matriz forem}
+idênticas, seu determinante será zero.
+det
+1
+2
+1
+2
+
+= 0
+\end{block}
+\begin{block}{Propriedade 6: Se uma linha ou coluna for múltipla de outra, o}
+determinante será zero.
+det
+2
+4
+1
+2
+
+= 0
+\end{block}
+\end{frame}
+
+\begin{frame}{Propriedades do Determinante}
+\begin{block}{Propriedade 7: Se B é uma matriz quadrada da mesma ordem de}
+A, então det(AB) = det(A) det(B).
+A =
+1
+2
+3
+4
+
+,
+B =
+2
+1
+0
+3
+
+,
+AB =
+2
+7
+6
+15
+
+det(A) = -2,
+det(B) = 6,
+det(AB) = (-2) \times 6 = -12
+\end{block}
+\begin{block}{Propriedade 8: O determinante de uma matriz triangular é o}
+produto dos elementos da diagonal principal.
+A =
+2
+3
+0
+4
+
+,
+det(A) = 2 \times 4 = 8
+\end{block}
+\begin{block}{Propriedade 9: O determinante da matriz identidade é 1.}
+I =
+1
+0
+0
+1
+
+,
+det(I) = 1
+\end{block}
+\end{frame}
+
+\begin{frame}{Definição e Propriedade da Matriz Adjunta}
+Lembrando que se n > 1, então
+det(A) = Pn
+j=1 aij∆ij,
+para um i qualquer fixado, onde
+∆ij = (-1)i+j det(Aij) e Aij é a submatriz quadrada de ordem
+n -1 obtida de A suprimindo a linha i e a coluna j.
+O número ∆ij é chamado cofator de aij.
+\begin{block}{Definição (Adjunta): A matriz ¯A = [∆ij]n\timesn é chamada matriz}
+de cofatores de A e sua transposta é a adjunta de A, ou seja:
+Adj(A) = ( ¯A)T
+\end{block}
+\begin{block}{Propriedade 10: O produto de uma matriz A pela sua adjunta é}
+dado por:
+A · Adj(A) = det(A) · I
+onde I é a matriz identidade de mesma ordem que A.
+\end{block}
+\end{frame}
+
+\begin{frame}{Slide 25}
+\begin{exampleblock}{Exemplo de Matriz Adjunta: A =}
+1
+2
+3
+4
+
+Primeiro, calculamos os cofatores:
+c11 = (+1) \times 4 = 4,
+c12 = (-1) \times 3 = -3
+c21 = (-1) \times 2 = -2,
+c22 = (+1) \times 1 = 1
+A matriz de cofatores é:
+Cofatores(A) =
+ 4
+-3
+-2
+1
+
+Agora, fazemos a transposta da matriz de cofatores:
+Adj(A) =
+ 4
+-2
+-3
+1
+
+Portanto, a matriz adjunta de A é:
+Adj(A) =
+ 4
+-2
+-3
+1
+
+\end{block}
+\end{frame}
+
+\begin{frame}{Slide 26}
+A =
+1
+2
+3
+4
+
+e
+Adj(A) =
+ 4
+-2
+-3
+1
+
+Calculando o produto A · Adj(A):
+=
+(1)(4) + (2)(-3)
+(1)(-2) + (2)(1)
+(3)(4) + (4)(-3)
+(3)(-2) + (4)(1)
+
+=
+ 4 -6
+-2 + 2
+12 -12
+-6 + 4
+
+=
+-2
+0
+0
+-2
+
+Agora, calculamos o determinante de A:
+det(A) = (1)(4) -(2)(3) = 4 -6 = -2
+Multiplicando o determinante pela matriz identidade I:
+det(A) · I = (-2)
+1
+0
+0
+1
+
+=
+-2
+0
+0
+-2
+
+Portanto, confirmamos que: A · Adj(A) = det(A) · I
+\end{frame}
+
+\end{document}

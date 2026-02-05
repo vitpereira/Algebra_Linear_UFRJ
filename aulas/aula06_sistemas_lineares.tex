@@ -1,0 +1,389 @@
+% Aula 06 - Sistemas Lineares
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 06 -- Sistemas Lineares}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Resolução de Sistema Linear - Exemplo 1}
+\begin{exampleblock}{Exemplo 1: Há dois tipos de moeda indistinguíveis, exceto pelo}
+peso. Moedas de material X pesam 10 g cada. Moedas de material
+Y pesam 20 g cada. Um conjunto de 100 moedas pesa 1.25 Kg.
+Quantas são do material X?
+Sistema de Equações:
+x + y = 100
+10x + 20y = 1250
+Resolução: Substituímos y = 100 -x na segunda equação:
+10x + 20(100 -x) = 1250
+10x + 2000 -20x = 1250
+-10x + 2000 = 1250
+-10x = -750
+x = 75
+Assim, há 75 moedas do material X e 25 moedas do material Y.
+\end{block}
+\end{frame}
+
+\begin{frame}{Resolução de Sistema Linear - Exemplo 2}
+\begin{exampleblock}{Exemplo 2: Resolver o seguinte sistema de equações lineares:}
+ x + 2y = 0
+2x + y = 0
+Resolução: Podemos multiplicar a primeira equação por 2 e
+subtrair-la da segunda:
+2x + 4y = 0
+2x + 1y = 0
+0 = 2x -2x + y -4y = -3y
+O sistema fica o seguinte:
+x + 2y = 0
+-3y = 0
+\end{block}
+\begin{block}{solução y = 0 e x = 0}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resolução de Sistema Linear - Exemplo 3}
+\begin{exampleblock}{Exemplo 3: Resolver o seguinte sistema de equações lineares:}
+ 2x + 3y = 5
+4x + 6y = 12
+Resolução: Neste caso, para eliminar a variável x da segunda
+equação, basta subtrair dela duas vezes a primeira equação:
+4x + 6y -2(2x + 3y) = 12 -2(5)
+Simplificando:
+4x + 6y -4x -6y = 12 -10
+0x + 0y = 2
+Assim, obtemos o sistema equivalente:
+ 2x + 3y = 5
+0x + 0y = 2
+Como não existem valores de x e y que satisfaçam a segunda
+equação, concluímos que o sistema não possui solução.
+\end{block}
+\end{frame}
+
+\begin{frame}{Resolução de Sistema Linear - Exemplo 4}
+\begin{exampleblock}{Exemplo 4: Resolver o seguinte sistema de equações lineares:}
+ x + 3y = 1
+2x + 6y = 2
+\end{block}
+\begin{block}{Solução: Subtraímos da segunda equação o dobro da primeira:}
+ x + 3y = 1
+2x + 6y -2(x + 3y) = 2 -2(1)
+Simplificando:
+ x + 3y = 1
+0x + 0y = 0
+Como a segunda equação é sempre verdadeira, ela não impõe
+restrições ao sistema. Assim, a equação relevante é:
+x + 3y = 1.
+Logo, todos os pares ordenados da forma (1 -3y, y), com y \inR,
+são soluções, ou seja, temos um número infinito de pares de
+números reais que satisfazem o sistema de equações lineares.
+\end{block}
+\end{frame}
+
+\begin{frame}{Classificação de Sistemas Lineares}
+Um sistema linear pode ser classificado em relação ao número de
+soluções da seguinte forma:
+\begin{itemize}
+    \item Sistema Possível e Determinado: Possui uma única
+\end{itemize}
+\begin{exampleblock}{solução. (Exemplos 1 e 2)}
+\begin{itemize}
+    \item Sistema Possível e Indeterminado: Possui infinitas soluções. (Exemplo 4)
+    \item Sistema Impossível: Não possui solução. (Exemplo 3)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Questões sobre Sistemas Lineares}
+Assim, dado um sistema de equações lineares, estaremos
+interessados nas seguintes questões:
+1. Possui solução?
+2. Quantas soluções possui?
+3. Existe algoritmo eficiente para calcular as soluções?
+A resposta a estas questões pode ser encontrada no Método de
+Eliminação Gaussiana.
+\end{frame}
+
+\begin{frame}{Equações Matriciais}
+Podemos arranjar os coeficientes dos sistemas de equações lineares
+dos exemplos 2, 3 e 4 como equações matriciais:
+ 1
+2
+2
+1
+  x
+y
+
+=
+ 0
+0
+
+,
+ 2
+3
+4
+6
+  x
+y
+
+=
+ 5
+12
+
+,
+ 1
+3
+2
+6
+  x
+y
+
+=
+ 1
+2
+
+,
+No caso geral, o sistema pode ser descrito na forma
+Ax = b
+\end{frame}
+
+\begin{frame}{Sistema Geral de Equações Lineares}
+No caso geral, o sistema pode ser descrito na forma: Ax = b onde
+A =
+
+
+a11
+a12
+· · ·
+a1n
+a21
+a22
+· · ·
+a2n
+...
+...
+...
+...
+am1
+am2
+· · ·
+amn
+
+
+é a matriz de coeficientes com m linhas, uma para cada equação, e
+n colunas, uma para cada variável
+x =
+
+
+x1
+x2
+...
+xn
+
+
+é o vetor (coluna) de variáveis (ou incógnitas);
+b =
+
+
+b1
+b2
+...
+bm
+
+
+é o vetor de termos independentes.
+\end{frame}
+
+\begin{frame}{Matriz Ampliada}
+Note ainda que, adicionando o vetor de termos independentes à
+matriz de coeficientes, obtemos uma matriz ampliada que
+caracteriza o sistema de equações lineares Ax = b:
+
+
+a11
+a12
+· · ·
+b1
+a21
+a22
+· · ·
+b2
+...
+...
+...
+...
+am1
+am2
+· · ·
+bm
+
+
+onde [A|b] é a matriz ampliada.
+Nos exemplos anteriores, temos as matrizes ampliadas:
+ 1
+2
+0
+2
+1
+0
+
+e
+ 2
+3
+5
+4
+6
+12
+
+ 1
+3
+1
+2
+6
+2
+
+\end{frame}
+
+\begin{frame}{Efeito da Eliminação na Matriz Ampliada}
+Observe agora o efeito da eliminação, efetuada para resolver cada
+um dos sistemas, sobre a matriz ampliada:
+ 1
+2
+0
+2
+1
+0
+
+\leftarrow\to
+ 1
+2
+0
+0
+-3
+0
+
+ 2
+3
+5
+4
+6
+12
+
+\leftarrow\to
+ 2
+3
+5
+0
+0
+2
+
+ 1
+3
+1
+2
+6
+2
+
+\leftarrow\to
+ 1
+3
+1
+0
+0
+0
+
+As matrizes ”reduzidas” ficam triangulares superiores.
+\end{frame}
+
+\begin{frame}{Eliminação Gaussiana}
+O processo de eliminação Gaussiana é um algoritmo para reduzir a
+matriz via operações elementares em matrizes linha-equivalentes
+(em que os sistemas resultantes possuem as mesmas soluções).
+As operações elementares são:
+1. Permutação de duas linhas;
+2. Modificação de uma linha pela adição de um múltiplo não
+nulo de outra linha;
+3. Multiplicação de uma linha por um real não nulo.
+\end{frame}
+
+\begin{frame}{Eliminação Gaussiana}
+O processo de eliminação termina quando a matriz está na forma
+escalonada, caracterizada por:
+\begin{itemize}
+    \item (S1) Cada coluna que contém o primeiro elemento não nulo de alguma linha tem todos seus outros elementos abaixo desse iguais a zero.
+    \item (S2) Toda linha nula ocorre abaixo de todas as linhas não nulas.
+    \item (S3) Se as linhas 1, . . . , r são as linhas não nulas e se o primeiro elemento não nulo da linha i ocorre na coluna ki, então k1 < k2 < · · · < kr (forma de escada).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Definição (Posto e nulidade)}
+Dada uma matriz Am\timesn, seja Bm\timesn uma matriz linha-equivalente
+reduzida. O posto de A, denotado por p, é o número de linhas não
+nulas de B. A nulidade de A é o número n -p.
+Cabe destacar que o posto de uma matriz coincide com o total de
+vetores linha da matriz que não resultam dos outros vetores linha
+via operações de soma e multiplicação por escalar (operações
+lineares).
+Em particular:
+\begin{itemize}
+    \item Se o posto for máximo (m, onde m é o número de linhas da matriz), nenhuma linha decorre linearmente das outras.
+    \item Se não for máximo, então alguma linha decorre linearmente das outras. Estes conceitos são conhecidos como independência e dependência linear, respectivamente, e serão tratados no capítulo dedicado a espaços vetoriais.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Voltando aos exemplos}
+No caso particular da matriz ampliada [A|b] associada ao sistema
+de equações lineares Am\timesnx = b:
+O posto de [A|b] corresponde ao número de equações essenciais
+(não redundantes) do sistema.
+A nulidade fornece a diferença entre o número de variáveis do
+sistema e o número de equações essenciais do mesmo.
+\begin{itemize}
+    \item Exemplo 2: posto(A) = 2, posto[A|b] = 2, nulidade(A) = 0.
+    \item Exemplo 4: posto(A) = 1, posto[A|b] = 1, nulidade(A) = 1.
+    \item Exemplo 3: posto(A) = 1, posto[A|b] = 2.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Voltando aos exemplos}
+\begin{exampleblock}{Observação: Nos exemplos 2 e 4, o posto de A coincide com o}
+posto de [A|b] e, como já observamos, são sistemas compatíveis
+(possíveis). No exemplo 3, o posto de A é diferente do posto de
+[A|b], caracterizando um sistema incompatível (não possui
+\end{block}
+\begin{block}{solução).}
+\end{block}
+\begin{alertblock}{Observação: Nos sistemas compatíveis 2 e 4, também observamos}
+outra coincidência:
+\begin{itemize}
+    \item No exemplo 2, a nulidade é zero, coincidindo com a unicidade da solução (possível determinado).
+    \item No exemplo 4, a nulidade é positiva, caracterizando um sistema indeterminado (possível indeterminado).
+\end{itemize}
+\end{block}
+\begin{block}{Teorema: O sistema de equações lineares Ax = b é compatível se}
+e somente se posto(A) = posto[A|b]. Mais ainda, no caso
+compatível, há uma única solução se e somente se
+nulidade(A) = 0.
+\end{block}
+\end{frame}
+
+\begin{frame}{Sistemas homogêneos}
+Considere o caso em que o termo independente b é uma matriz
+coluna nula: Ax = 0.
+A primeira observação imediata a ser feita é que a escolha trivial
+xi = 0, \foralli, é sempre solução do sistema; ou seja, os sistemas
+lineares homogêneos sempre são possíveis.
+Isto também decorre do Teorema acima, que caracteriza os
+sistemas lineares, posto que a matriz ampliada [A|0] não permite
+alterações na última coluna (nula) via operações elementares e,
+consequentemente,
+posto[A|b] = posto(A).
+Quanto ao conjunto solução ser indeterminado ou não, dependerá
+da nulidade da matriz A. No caso do Exemplo 2, temos um
+sistema homogêneo com a solução trivial x = 0, y = 0.
+\end{frame}
+
+\end{document}

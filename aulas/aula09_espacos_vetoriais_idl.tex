@@ -1,0 +1,352 @@
+% Aula 09 - Espaços Vetoriais e Independência Linear
+% Álgebra Linear - IE/UFRJ
+\input{../preamble.tex}
+
+\title{AULA 09 -- Espaços Vetoriais e Independência Linear}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Espaços Vetorias}
+Revisitamos os conceitos já apresentados, aplicando-os agora para
+espaços vetoriais quaisquer:
+(a) Vetor e operações;
+(b) Combinação linear, espaço gerado;
+(c) LI/LD.
+Conceitos novos apresentados são:
+(a) Base e dimensão de espaço vetorial;
+\end{frame}
+
+\begin{frame}{Definição: Espaço Vetorial}
+\begin{block}{Definição: Um espaço vetorial consiste de:}
+\begin{itemize}
+    \item um conjunto não-vazio V , cujos elementos são chamados de vetores;
+    \item um conjunto numérico K = R, cujos elementos são chamados de escalares;
+    \item uma soma vetorial: operação que associa a cada dois vetores x, y \inV um vetor x + y \inV ;
+    \item uma multiplicação por escalar (produto escalar-vetor): operação que associa a cada vetor x \inV e escalar \alpha \inK um vetor \alphax \inV . Denotamos por (V, +, ·) o espaço vetorial sobre K. Cada elemento de V é chamado vetor.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Axiomas de Espaço Vetorial}
+Considere um conjunto não vazio V , com duas operações: soma
+(+) e multiplicação por escalares reais (·). Para todos
+x, y, z \inV e \alpha, \beta \inR, tem-se x + y \inV , \alphax \inV , e valem os
+seguintes axiomas:
+1. x + y = y + x
+(Comutatividade)
+2. x + (y + z) = (x + y) + z
+(Associatividade)
+3. Existe O \inV tal que x + O = O + x = x (Elemento neutro)
+4. Para todo x \inV , existe -x \inV tal que x + (-x) = O
+(Inverso aditivo)
+5. \alpha(\betax) = (\alpha\beta)x
+(Associatividade escalar)
+6. 1 · x = x
+(Elemento neutro escalar)
+7. (\alpha + \beta)x = \alphax + \betax e \alpha(x + y) = \alphax + \alphay (Distributividade)
+\end{frame}
+
+\begin{frame}{Exemplos de Espaços Vetoriais}
+\begin{exampleblock}{Exemplo 1: Rn é um espaço vetorial real.}
+\begin{itemize}
+    \item Seja x = (x1, . . . , xn), y = (y1, . . . , yn) \inRn, e \alpha \inR.
+    \item Definimos as operações: x + y = (x1 + y1, . . . , xn + yn), \alpha · x = (\alphax1, . . . , \alphaxn)
+    \item Essas operações satisfazem todos os axiomas de um espaço vetorial.
+\end{itemize}
+\end{block}
+\begin{exampleblock}{Exemplo 2: O conjunto das matrizes M(m, n) com entradas reais}
+também forma um espaço vetorial real.
+\begin{itemize}
+    \item As operações de soma e multiplicação por escalar seguem as regras usuais da álgebra matricial.
+    \item Todos os axiomas do espaço vetorial são satisfeitos.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplos que não são Espaços Vetoriais}
+\begin{exampleblock}{Exemplo 1: Rn}
++ = {(x1, . . . , xn) \inRn : xi \geq0}
+\begin{itemize}
+    \item Esse conjunto não é fechado para multiplicação por escalar: se x \inRn + e \alpha < 0, então \alphax /\inRn +.
+\end{itemize}
+\end{block}
+\begin{exampleblock}{Exemplo 2: Conjunto V = {x \inR2 : ∥x∥= 1} (circunferência}
+unitária)
+\begin{itemize}
+    \item Não é fechado para soma: a soma de dois vetores de norma 1 pode ter norma diferente de 1.
+    \item Também não possui o vetor nulo (que tem norma 0), portanto não satisfaz o axioma do elemento neutro.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Subespaços Vetoriais}
+Seja V (K), +, · um espaço vetorial.
+Agora identificaremos as partes de V que se comportam
+algebricamente da mesma forma que V : os subespaços vetoriais.
+\begin{block}{Definição: Um subconjunto não vazio F \subseteqV é dito subespaço}
+vetorial de V (K), +, · quando:
+\alphau + \betav \inF,
+\forallu, v \inF, \forall\alpha, \beta \inK.
+Ou seja, F é subespaço vetorial de V quando:
+\begin{itemize}
+    \item As combinações lineares \alphau + \betav, com u, v \inF e \alpha, \beta \inK, permanecem em F;
+    \item 0 \inF
+    \item A soma em F é fechada (fica dentro de F), pois dados u, v \inF, u + v \inF;
+    \item A multiplicação por escalar em F também é fechada, pois dados u \inF, \alpha \inK, \alphau \inF .
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Critério Prático: Subespaço Vetorial}
+Seja V um espaço vetorial e F \subseteqV um subconjunto.
+Para verificar se F é subespaço vetorial de V , basta verificar:
+1. 0 \inF (vetor nulo está em F);
+2. u + v \inF, para todos u, v \inF (fechamento para adição);
+3. \alphau \inF, para todo u \inF e \alpha \inR (fechamento para
+multiplicação por escalar).
+Se as três condições acima forem satisfeitas, então F é um
+subespaço vetorial de V .
+\end{frame}
+
+\begin{frame}{Exemplo 1: Subespaços triviais}
+Todo espaço vetorial V possui pelo menos dois subespaços
+vetoriais:
+(a) O próprio conjunto V ;
+(b) O conjunto {0}, chamado de subespaço trivial.
+Ambos satisfazem os axiomas de subespaço vetorial:
+\begin{itemize}
+    \item São não vazios;
+    \item Fechados para soma e multiplicação por escalar.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo 2: Subespaço gerado por um vetor}
+Considere o subconjunto:
+A =
+
+v \inR2 ; v = k(1, 2), k \inR
+Verificação:
+\begin{itemize}
+    \item 0 \inA pois 0 = 0 · (1, 2).
+    \item Dados v1 = k1(1, 2), v2 = k2(1, 2) \inA, então: v1 + v2 = (k1 + k2)(1, 2) \inA
+    \item Para m \inR, mv1 = mk1(1, 2) \inA.
+\end{itemize}
+\begin{block}{Conclusão: A é um subespaço vetorial de R2.}
+\end{block}
+\end{frame}
+
+\begin{frame}{Contraexemplos: F não é subespaço vetorial}
+\begin{exampleblock}{Exemplo 1: F = {(x, y) \inR2 ; x \geq0}}
+\begin{itemize}
+    \item 0 = (0, 0) \inF
+    \item Soma: se u = (1, 1), v = (2, 3) \inF, então u + v = (3, 4) \inF
+    \item Escalar: -1 · u = (-1, -1) /\inF
+\end{itemize}
+\end{block}
+\begin{block}{Conclusão: F não é fechado para multiplicação por escalar. Logo,}
+não é subespaço vetorial.
+\end{block}
+\begin{exampleblock}{Exemplo 2: F = {(x, y) \inR2 ; x + y = 1}}
+\begin{itemize}
+    \item 0 = (0, 0) /\inF
+    \item Soma: (1, 0), (0, 1) \inF, mas (1, 0) + (0, 1) = (1, 1) /\inF
+\end{itemize}
+\end{block}
+\begin{block}{Conclusão: F não contém o vetor nulo e não é fechado para}
+soma. Não é subespaço vetorial.
+\end{block}
+\end{frame}
+
+\begin{frame}{Interpretação Geométrica de Subespaços}
+Em R2:
+\begin{itemize}
+    \item Subespaços possíveis: 1. {0}: apenas o vetor nulo (ponto); 2. retas que passam pela origem; 3. o próprio R2. Em R3:
+    \item Subespaços possíveis: 1. {0}; 2. retas que passam pela origem; 3. planos que passam pela origem; 4. o próprio R3.
+\end{itemize}
+\begin{alertblock}{Observação: Todo subespaço vetorial deve conter o vetor nulo e}
+ser fechado para combinações lineares. Geometricamente, isso
+significa conter toda a reta ou plano gerado pelos vetores.
+\end{block}
+\end{frame}
+
+\begin{frame}{Construção de Subespaços Vetoriais}
+Descrevemos a seguir alguns mecanismos de construção de
+subespaços a partir de outros subespaços: interseção, soma e
+espaço gerado via combinações lineares.
+Seja V (K), +, · um espaço vetorial.
+1. Se F1 e F2 são subespaços vetoriais de V , então
+F1 \capF2 é subespaço vetorial de V.
+\end{frame}
+
+\begin{frame}{Construção de Subespaços Vetoriais}
+Descrevemos a seguir alguns mecanismos de construção de
+subespaços a partir de outros subespaços: interseção, soma e
+espaço gerado via combinações lineares.
+Seja V (K), +, · um espaço vetorial.
+1. Se F1 e F2 são subespaços vetoriais de V , então
+F1 + F2 = {v1 + v2 ; vi \inFi, i = 1, 2}
+é subespaço vetorial de V .
+\end{frame}
+
+\begin{frame}{Exemplo — Interseção e Soma de Subespaços em R2}
+Sejam:
+F1 = {(x, 0) \inR2 ; x \inR}
+(eixo x)
+F2 = {(0, y) \inR2 ; y \inR}
+(eixo y)
+\begin{itemize}
+    \item F1 e F2 são subespaços vetoriais de R2.
+    \item Interseção: F1 \capF2 = {(0, 0)}
+    \item Soma: F1+F2 = {(x, 0)+(0, y) ; x, y \inR} = {(x, y) ; x, y \inR} = R2
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Independência e Dependência Linear}
+\begin{block}{Definição: Dado um conjunto de vetores {v1, v2, . . . , vn} em um}
+espaço vetorial V , dizemos que:
+\begin{itemize}
+    \item Os vetores são linearmente dependentes se existem escalares \alpha1, . . . , \alphan, nem todos nulos, tais que: \alpha1v1 + \alpha2v2 + · · · + \alphanvn = 0
+    \item Os vetores são linearmente independentes se a única
+\end{itemize}
+\end{block}
+\begin{block}{solução da equação acima é:}
+\alpha1 = \alpha2 = · · · = \alphan = 0
+Intuição: Vetores L.I. não podem ser escritos como combinação
+linear uns dos outros. Vetores L.D. podem.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplos Numéricos}
+\begin{exampleblock}{Exemplo 1 (LI): Considere os vetores em R2:}
+v1 = (1, 0),
+v2 = (0, 1)
+Vamos resolver \alpha1v1 + \alpha2v2 = 0 \Rightarrow\alpha1(1, 0) + \alpha2(0, 1) = (0, 0)
+Isso implica:
+\alpha1 = 0,
+\alpha2 = 0
+\RightarrowSão linearmente independentes.
+\end{block}
+\begin{exampleblock}{Exemplo 2 (LD): Considere os vetores em R2:}
+v1 = (2, 4),
+v2 = (1, 2)
+Note que v1 = 2 · v2, logo:
+v1 -2v2 = 0 \Rightarrowcombinação linear não-trivial
+\RightarrowSão linearmente dependentes.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: Vetores em R3}
+Determine se os vetores a seguir são LI:
+v1 = (1, 1, 0),
+v2 = (0, 1, 1),
+v3 = (2, 0, -2)
+\begin{block}{Solução (via posto): Seja A a matriz cujas linhas são os vetores}
+dados:
+A =
+
+
+1
+1
+0
+0
+1
+1
+2
+0
+-2
+
+
+Calculamos o determinante:
+det(A) =
+1
+1
+0
+0
+1
+1
+2
+0
+-2
+= -2 + 2 + 0 -0 -0 -0 = 0
+\end{block}
+\begin{block}{Conclusão: O determinante de A é zero, logo o posto de A não é}
+máximo. Uma das linhas é combinação linear das demais. Assim,
+os vetores são linearmente dependentes.
+\end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: Matrizes em M(2, 2)}
+Seja V = M(2, 2), e considere as matrizes:
+A =
+0
+1
+1
+0
+
+,
+B =
+0
+0
+1
+0
+
+,
+C =
+0
+0
+0
+1
+
+\begin{block}{Questão: O sistema de vetores {A, B, C} é LI ou LD?}
+\end{block}
+\begin{block}{Solução: Sejam a, b, c \inR tais que:}
+aA + bB + cC = O2\times2
+\Rightarrowa
+0
+1
+1
+0
+
++ b
+0
+0
+1
+0
+
++ c
+0
+0
+0
+1
+
+=
+0
+0
+0
+0
+
+\Rightarrow
+
+0
+a
+a + b
+c
+
+=
+0
+0
+0
+0
+
+\Rightarrowa = 0, a + b = 0 \Rightarrowb = 0, c = 0
+\end{block}
+\begin{block}{Conclusão: A única solução é a trivial, logo {A, B, C} é um}
+conjunto linearmente independente.
+\end{block}
+\end{frame}
+
+\end{document}
